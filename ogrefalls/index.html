@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ogre Falls – a 3D fantasy RPG | WilBrown Creative</title>
+<meta name="description" content="Ogre Falls is a free 3D fantasy RPG for Windows: choose your class, hire a party, and cross the sea to bring down the Ogre King. Play alone or online with a friend.">
+<meta property="og:title" content="Ogre Falls">
+<meta property="og:description" content="Two continents. One Ogre King. Gather a party and bring him down. Free for Windows.">
+<meta property="og:image" content="https://wilbrown.net/of-banner.jpg">
+<link rel="icon" href="../of-cover.jpg">
+<style>
+  :root {
+    --ink: #1f2a1c;
+    --ink-soft: #55644f;
+    --paper: #f4f6ee;
+    --card: #ffffff;
+    --green: #3f7d34;
+    --green-dark: #2a5a22;
+    --red: #b8322a;
+    --gold: #f2c33a;
+    --line: #dde4d2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--green-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; }
+
+  .hero {
+    position: relative; min-height: 88vh; display: flex; align-items: flex-end; color: #fff;
+    background: #2f4a6a url("../of-banner.jpg") center 70% / cover no-repeat;
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,30,.35) 0%, rgba(10,20,30,0) 30%, rgba(10,20,14,.85) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-bottom: 64px; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: 1; margin: 0 0 12px; letter-spacing: .02em; text-shadow: 0 3px 18px rgba(0,0,0,.55); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.4vw, 1.45rem); max-width: 40ch; margin: 0 0 28px; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a2000; text-decoration: none; font-weight: 700; font-size: 1.2rem;
+    padding: 16px 30px; border-radius: 999px; box-shadow: 0 6px 0 #b48d1a, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b48d1a, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .alt { display: block; margin-top: 16px; font-size: .95rem; color: #e4ecde; }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 62ch; }
+
+  .story { font-size: 1.15rem; max-width: 64ch; }
+  .story p { margin: 0 0 14px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--green-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .cls { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 16px; }
+  .cls b { display: block; font-size: 1.1rem; }
+  .cls span { color: var(--ink-soft); font-size: .95rem; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .shots img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; }
+  .shots img.wide { grid-column: span 2; }
+  @media (max-width: 680px) { .shots { grid-template-columns: 1fr; } .shots img.wide { grid-column: auto; } }
+
+  .band { background: #e8eddf; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  .note { background: #fff7df; border: 1px solid #f0d998; border-radius: 12px; padding: 12px 16px; margin-top: 16px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+
+  table.keys { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  table.keys th, table.keys td { text-align: left; padding: 9px 16px; border-bottom: 1px solid var(--line); }
+  table.keys th { background: #e2eed9; color: var(--green-dark); font-weight: 600; }
+  table.keys tr:last-child td { border-bottom: 0; }
+  table.keys td:first-child { font-weight: 600; }
+
+  .cta { text-align: center; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(8,14,8,.92); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Ogre Falls</h1>
+    <p class="tag">Two continents. One Ogre King. Gather a party and bring him down.</p>
+    <a class="btn" href="https://github.com/willowbrown/ogrefalls/releases/latest/download/OgreFalls-Setup.exe">
+      Download free for Windows <small>26 MB</small>
+    </a>
+    <span class="alt">Play alone, or online with a friend.</span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap story">
+    <h2>The story</h2>
+    <p>Ogres have poured out of the caverns beneath Ogre Falls, on the eastern continent, and their King means to rule both lands.</p>
+    <p>No ship will sail east without the Captain's Seal, and the Bandit Lord of the Old Keep has stolen it. Gather gold and gear, hire adventurers at the inns, and grow strong enough to face what waits in the east.</p>
+  </div>
+</section>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <h2>What's inside</h2>
+    <p class="lead">A 3D fantasy adventure across towns, forests, plains, caverns and dungeons.</p>
+    <div class="features">
+      <div class="feature"><h3>Build a party</h3><p>Hire up to four companions at the inns, and fight side by side.</p></div>
+      <div class="feature"><h3>Online co-op</h3><p>A friend can join your game from their own computer and adventure with you in real time.</p></div>
+      <div class="feature"><h3>Bosses that talk</h3><p>The Spider Queen, the Bandit Lord, the Wraith Lord and the Ogre King speak out loud, each in a voice of their own. So do bandits, orcs and goblins, with their battle cries.</p></div>
+      <div class="feature"><h3>Gear &amp; magic</h3><p>Shop for weapons and armor, and carry potions, elixirs, fire, thunder and recall scrolls.</p></div>
+      <div class="feature"><h3>A whole world</h3><p>Two continents of towns, forests, plains, caverns and dungeons, with a new world every time you start an adventure.</p></div>
+      <div class="feature"><h3>Controller ready</h3><p>Play with keyboard and mouse, or an Xbox or PlayStation style controller.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Choose your class</h2>
+    <p class="lead">Pick your hero when you start a new adventure.</p>
+    <div class="classes">
+      <div class="cls"><b>Warrior</b><span>The most health and defense, with an old sword. Gains extra health and defense as they level.</span></div>
+      <div class="cls"><b>Archer</b><span>A hunting bow and 20 arrows. Arrows hit harder, and sharp eyes see further in the dark.</span></div>
+      <div class="cls"><b>Cleric</b><span>Casts Heal on themselves and every nearby companion. Starts with sturdy robes.</span></div>
+      <div class="cls"><b>Mage</b><span>The least health, but casts Firebolt, which ignores armor. Starts with a fire scroll.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">Click any picture to see it bigger.</p>
+    <div class="shots">
+      <img class="wide" src="../of-market.jpg" alt="A mage in the market square of Millbrook">
+      <img src="../of-title.jpg" alt="The Ogre Falls title screen">
+      <img src="../of-classes.jpg" alt="Choosing a class: Warrior, Archer, Cleric or Mage">
+      <img src="../of-inn.jpg" alt="A warrior walking past the inn in Millbrook">
+      <img src="../of-mage.jpg" alt="A mage on a cobbled street beside a timber-framed house">
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Open <strong>OgreFalls-Setup.exe</strong> and follow the steps.</li>
+        <li>Start Ogre Falls from the Start menu.</li>
+      </ol>
+      <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for games from independent developers.</div>
+      <div class="note"><strong>Playing online with a friend?</strong> The host chooses <strong>Host co-op</strong> in the pause menu, and the friend picks <strong>Join a friend's game</strong> on the title screen. If Windows asks whether Ogre Falls may use the network, click <strong>Allow</strong>.</div>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11 (64-bit)</li>
+        <li>About 100 MB of free disk space</li>
+        <li>Keyboard and mouse, or a controller</li>
+      </ul>
+      <p style="color:var(--ink-soft)">Your progress is saved when you rest at an inn.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Controls</h2>
+    <p class="lead">Keyboard and mouse, or a controller.</p>
+    <table class="keys">
+      <tr><th>Action</th><th>Keyboard / mouse</th></tr>
+      <tr><td>Move</td><td>W A S D (A / D step sideways)</td></tr>
+      <tr><td>Look and aim</td><td>Mouse (hold both buttons to walk forward)</td></tr>
+      <tr><td>Attack</td><td>Left click (hold to keep going)</td></tr>
+      <tr><td>Class skill (Heal, Firebolt)</td><td>Right click or T</td></tr>
+      <tr><td>Talk, open, use, shop</td><td>Space</td></tr>
+      <tr><td>Potion / elixir</td><td>F / G</td></tr>
+      <tr><td>Arrow</td><td>Z</td></tr>
+      <tr><td>Fire / thunder / recall scroll</td><td>X / C / R</td></tr>
+      <tr><td>Party / character / bag</td><td>P / I / B</td></tr>
+      <tr><td>Free the mouse pointer</td><td>Tab</td></tr>
+      <tr><td>Camera distance</td><td>Mouse wheel</td></tr>
+      <tr><td>Full screen</td><td>F11 or Alt+Enter</td></tr>
+      <tr><td>Menu</td><td>Esc</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to sail east?</h2>
+    <a class="btn" href="https://github.com/willowbrown/ogrefalls/releases/latest/download/OgreFalls-Setup.exe">
+      Download Ogre Falls <small>free</small>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  const box = document.getElementById('lightbox');
+  document.querySelectorAll('.shots img').forEach(img => img.addEventListener('click', () => {
+    box.querySelector('img').src = img.src;
+    box.querySelector('img').alt = img.alt;
+    box.classList.add('open');
+  }));
+  box.addEventListener('click', () => box.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
