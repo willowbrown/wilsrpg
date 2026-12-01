@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberdeep – a first-person dungeon crawler | WilBrown Creative</title>
+<meta name="description" content="Emberdeep is a free first-person dungeon crawler for Windows and Mac: 12 floors, 12 bosses, secret rooms and the Ember Amulet waiting at the bottom.">
+<meta property="og:title" content="Emberdeep">
+<meta property="og:description" content="Twelve floors down, the Ember Amulet waits. Free for Windows and Mac.">
+<meta property="og:image" content="https://wilbrown.net/ed-slime.jpg">
+<link rel="icon" href="../ed-cover.jpg">
+<style>
+  :root {
+    --ink: #2a1c14;
+    --ink-soft: #6a5546;
+    --paper: #f8f2ea;
+    --card: #ffffff;
+    --ember: #e8701a;
+    --ember-dark: #a9470b;
+    --gold: #f6c544;
+    --line: #eadccb;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--ember-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; opacity: .9; }
+
+  .hero {
+    position: relative; min-height: 88vh; display: flex; align-items: flex-end; color: #fff;
+    background: #140b06 url("../ed-slime.jpg") center 40% / cover no-repeat;
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,10,4,.7) 0%, rgba(20,10,4,.1) 35%, rgba(20,10,4,.92) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-bottom: 64px; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: 1; margin: 0 0 12px; letter-spacing: .04em; color: var(--gold); text-shadow: 0 3px 18px rgba(0,0,0,.6); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.4vw, 1.45rem); max-width: 40ch; margin: 0 0 28px; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+  .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a1c00; text-decoration: none; font-weight: 700; font-size: 1.2rem;
+    padding: 16px 30px; border-radius: 999px; box-shadow: 0 6px 0 #b98b1c, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98b1c, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .btn.mac { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; font-size: 1rem; padding: 12px 20px; border: 1px solid rgba(255,255,255,.35); }
+  .btn.mac:hover { background: rgba(255,255,255,.24); }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 60ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--ember-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .shots img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; }
+  .shots img.wide { grid-column: span 2; }
+  @media (max-width: 680px) { .shots { grid-template-columns: 1fr; } .shots img.wide { grid-column: auto; } }
+
+  .band { background: #f0e6d9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .level { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .level b { display: block; }
+  .level span { color: var(--ink-soft); font-size: .92rem; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  h3.sub { margin: 26px 0 8px; font-size: 1.15rem; }
+  .note { background: #fff4dc; border: 1px solid #f0d598; border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+
+  table.keys { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  table.keys th, table.keys td { text-align: left; padding: 9px 16px; border-bottom: 1px solid var(--line); }
+  table.keys th { background: #fbe5d2; color: var(--ember-dark); font-weight: 600; }
+  table.keys tr:last-child td { border-bottom: 0; }
+  table.keys td:first-child { font-weight: 600; }
+
+  .cta { text-align: center; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(12,6,2,.93); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>EMBERDEEP</h1>
+    <p class="tag">Twelve floors down, the Ember Amulet waits. Fight your way past slimes, skeletons, ogres and worse to claim it.</p>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/emberdeep/releases/latest/download/Emberdeep-Setup.exe">
+        Download free for Windows <small>25 MB</small>
+      </a>
+      <a class="btn mac" href="#mac">Mac version &darr;</a>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Into the deep</h2>
+    <p class="lead">A first-person dungeon crawler. Every floor is a new maze, and the stairs down are guarded.</p>
+    <div class="features">
+      <div class="feature"><h3>12 floors</h3><p>Each one deeper and deadlier than the last, with the Ember Amulet waiting at the very bottom.</p></div>
+      <div class="feature"><h3>12 bosses</h3><p>The Slime King, the Bat Queen, the Bone Knight, the Lich, the Shadow Knight and more guard the stairs, and the Ember Warden guards the amulet.</p></div>
+      <div class="feature"><h3>Sword, bow &amp; fireballs</h3><p>Swing your sword up close, shoot from range, or hurl fireballs. Drink potions to stay alive.</p></div>
+      <div class="feature"><h3>Secrets &amp; mimics</h3><p>Cracked walls hide secret rooms full of treasure. But be careful: not every chest is a chest.</p></div>
+      <div class="feature"><h3>Five difficulties</h3><p>From Easy to Ultra Insane, where scores count five times as much. Chase the high-score table.</p></div>
+      <div class="feature"><h3>Save anywhere</h3><p>Nine save slots plus an autosave, so you can carry on any time. Keyboard, mouse or controller.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">Click any picture to see it bigger.</p>
+    <div class="shots">
+      <img class="wide" src="../ed-slime.jpg" alt="A slime blocking the corridor on floor 1">
+      <img src="../ed-title.jpg" alt="The Emberdeep title screen with high scores">
+      <img src="../ed-treasure.jpg" alt="Gold lying in a dungeon corridor on floor 4">
+      <img src="../ed-corridor.jpg" alt="A long dark corridor on floor 1">
+      <img src="../ed-hall.jpg" alt="Mossy stone walls on floor 4">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How brave are you?</h2>
+    <p class="lead">Pick your difficulty when you start a new game.</p>
+    <div class="levels">
+      <div class="level"><b style="color:#3f9a3f">Easy</b><span>Fewer, weaker, slower monsters. No mimics.</span></div>
+      <div class="level"><b style="color:#b8860b">Normal</b><span>A real fight, and the odd mimic.</span></div>
+      <div class="level"><b style="color:#c9372b">Hard</b><span>More monsters that hit harder. Scores &times;1.5.</span></div>
+      <div class="level"><b style="color:#8a3fd1">Insane</b><span>Hordes of brutal, fast monsters. Scores &times;2.5.</span></div>
+      <div class="level"><b style="color:#d81e6b">Ultra Insane</b><span>You will probably die. Scores &times;5.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="band">
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <h3 class="sub">Windows</h3>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Open <strong>Emberdeep-Setup.exe</strong> and follow the steps.</li>
+        <li>Start Emberdeep from the Start menu.</li>
+      </ol>
+      <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for games from independent developers.</div>
+
+      <h3 class="sub" id="mac">Mac</h3>
+      <ol class="steps">
+        <li>Download the right one for your Mac (Apple menu &rsaquo; <strong>About This Mac</strong> tells you which):<br>
+          <a href="https://github.com/willowbrown/emberdeep/releases/latest/download/Emberdeep-macOS-AppleSilicon.tar.gz">Apple Silicon (M1, M2, M3, M4…)</a> &middot; 29 MB<br>
+          <a href="https://github.com/willowbrown/emberdeep/releases/latest/download/Emberdeep-macOS-Intel.tar.gz">Intel</a> &middot; 31 MB</li>
+        <li>Double-click the download to unpack <strong>Emberdeep</strong>, and drag it into your <strong>Applications</strong> folder.</li>
+        <li>The first time, <strong>right-click</strong> Emberdeep and choose <strong>Open</strong>, then <strong>Open</strong> again.</li>
+      </ol>
+      <div class="note"><strong>Mac says it can't be opened?</strong> Go to <strong>System Settings &rsaquo; Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to Emberdeep.</div>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11 (64-bit), or macOS</li>
+        <li>About 100 MB of free disk space</li>
+        <li>Keyboard and mouse, or a controller</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Controls</h2>
+    <p class="lead">Keyboard and mouse, or a controller.</p>
+    <table class="keys">
+      <tr><th>Action</th><th>Keyboard / mouse</th></tr>
+      <tr><td>Move</td><td>W A S D</td></tr>
+      <tr><td>Look / turn</td><td>Mouse, or Q / E</td></tr>
+      <tr><td>Sword</td><td>Left click</td></tr>
+      <tr><td>Bow</td><td>Right click or Z</td></tr>
+      <tr><td>Fireball</td><td>X or middle click</td></tr>
+      <tr><td>Drink a potion</td><td>F or H</td></tr>
+      <tr><td>Map</td><td>M</td></tr>
+      <tr><td>Save / load</td><td>F5 / F9</td></tr>
+      <tr><td>Free the mouse pointer</td><td>Tab</td></tr>
+      <tr><td>Sound on / off</td><td>V</td></tr>
+      <tr><td>Full screen</td><td>F11 or Alt+Enter</td></tr>
+      <tr><td>Menu</td><td>Esc</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="cta band">
+  <div class="wrap">
+    <h2>Ready to go down?</h2>
+    <a class="btn" href="https://github.com/willowbrown/emberdeep/releases/latest/download/Emberdeep-Setup.exe">
+      Download Emberdeep <small>free</small>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  const box = document.getElementById('lightbox');
+  document.querySelectorAll('.shots img').forEach(img => img.addEventListener('click', () => {
+    box.querySelector('img').src = img.src;
+    box.querySelector('img').alt = img.alt;
+    box.classList.add('open');
+  }));
+  box.addEventListener('click', () => box.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
