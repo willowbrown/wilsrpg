@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTG Card Collection – keep track of your Magic cards | WilBrown Creative</title>
+<meta name="description" content="MTG Card Collection is a free app for Windows and Mac to catalogue your Magic: The Gathering cards: pictures, sets, values, searches, a mana calculator and one-click scanning.">
+<meta property="og:title" content="MTG Card Collection">
+<meta property="og:description" content="Catalogue your Magic: The Gathering cards. Free for Windows and Mac.">
+<meta property="og:image" content="https://wilbrown.net/mtg-cover.jpg">
+<link rel="icon" href="../mtg-cover.jpg">
+<style>
+  :root {
+    --ink: #1d1a2e;
+    --ink-soft: #57506b;
+    --paper: #f6f3ec;
+    --card: #ffffff;
+    --blue: #2b4c9b;
+    --blue-dark: #1b3170;
+    --gold: #f2c230;
+    --line: #e3ddcf;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; opacity: .9; }
+
+  .hero {
+    position: relative; color: #fff; overflow: hidden;
+    background: linear-gradient(160deg, #0d1330 0%, #1b3170 55%, #2b4c9b 100%);
+    padding: 120px 0 64px;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.02; margin: 0 0 14px; letter-spacing: -.01em; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40ch; margin: 0 0 28px; opacity: .92; }
+  .hero img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.15); cursor: zoom-in; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a2100; text-decoration: none; font-weight: 700; font-size: 1.15rem;
+    padding: 15px 28px; border-radius: 999px; box-shadow: 0 6px 0 #b98f14, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98f14, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .btn.mac { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; font-size: 1rem; padding: 12px 20px; border: 1px solid rgba(255,255,255,.35); }
+  .btn.mac:hover { background: rgba(255,255,255,.24); }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 62ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--blue-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .band { background: #ece6da; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shots { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; background: #fff; }
+  .shots figcaption { color: var(--ink-soft); font-size: .92rem; margin-top: 6px; }
+  .shots .stack { display: grid; gap: 16px; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  h3.sub { margin: 26px 0 8px; font-size: 1.15rem; }
+  .note { background: #fff6d6; border: 1px solid #efd88c; border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+  ul.req li { margin-bottom: 6px; }
+  code { background: #ece6da; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+
+  .cta { text-align: center; }
+  .cta .downloads { justify-content: center; }
+  .cta .btn.mac { background: var(--blue); border: 0; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+  footer p { margin: 4px 0; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(8,10,24,.93); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>MTG Card <span>Collection</span></h1>
+      <p class="tag">Keep every Magic: The Gathering card you own in one place: its picture, set, rarity and value, and what your whole collection is worth.</p>
+      <div class="downloads">
+        <a class="btn" href="https://github.com/willowbrown/mtgcardcollection/releases/latest/download/MTGCardCollection-Setup.exe">
+          Download free for Windows <small>39 MB</small>
+        </a>
+        <a class="btn mac" href="#mac">Mac version &darr;</a>
+      </div>
+    </div>
+    <img class="zoom" src="../mtg-main.jpg" alt="MTG Card Collection: the card list with pictures on the left, the selected card's picture and details on the right">
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything about every card</h2>
+    <p class="lead">Add a card once, with its picture, and find it again in seconds.</p>
+    <div class="features">
+      <div class="feature"><h3>Pictures of your cards</h3><p>Every card in the list shows its picture. Click it to see it full size. Choose a picture file, or scan the card.</p></div>
+      <div class="feature"><h3>One-click scanning</h3><p>With an Epson ES-400 II, put the card in the feeder and click Scan: it is cropped, straightened, named after the card and added.</p></div>
+      <div class="feature"><h3>What it's worth</h3><p>Enter each card's value and how many you have. The app adds up each card and your whole collection.</p></div>
+      <div class="feature"><h3>Find any card</h3><p>Search by name, artist, year, element, rarity, type, set, colour, card number or foil.</p></div>
+      <div class="feature"><h3>Sets and types built in</h3><p>Over 370 sets with their set symbols and over 240 card types are ready to pick from. Add your own types any time.</p></div>
+      <div class="feature"><h3>Mana calculator</h3><p>Tick the coloured mana and the generic count, and it writes the cost for you, like <code>2{R}{R}{G} = 5</code>.</p></div>
+      <div class="feature"><h3>Check prices online</h3><p>One click searches eBay for the card, and another opens it on Wizards of the Coast's Gatherer to check your entry.</p></div>
+      <div class="feature"><h3>Your cards stay yours</h3><p>Your collection is kept in one file on your own computer. No account, no internet needed, nothing uploaded.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">Click any picture to see it bigger.</p>
+    <div class="shots">
+      <figure>
+        <img class="zoom" src="../mtg-types.jpg" alt="The Edit Card Types window, showing the card types and a picture of a card using the selected type">
+        <figcaption>Edit Card Types: add, rename and delete types, and see which cards use them.</figcaption>
+      </figure>
+      <div class="stack">
+        <figure>
+          <img class="zoom" src="../mtg-calc.jpg" alt="The Mana Calculator building the cost 2{R}{R}{G} = 5">
+          <figcaption>The Mana Calculator.</figcaption>
+        </figure>
+        <figure>
+          <img class="zoom" src="../mtg-cover.jpg" alt="The card list with a picture of each card">
+          <figcaption>The card list, with a picture of every card.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <h3 class="sub">Windows</h3>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Open <strong>MTGCardCollection-Setup.exe</strong> and follow the steps.</li>
+        <li>Start <strong>MTGCardCollection</strong> from the Start menu, and click <strong>Add New Card</strong>.</li>
+      </ol>
+      <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for programs from independent developers.</div>
+
+      <h3 class="sub" id="mac">Mac</h3>
+      <ol class="steps">
+        <li>Download <a href="https://github.com/willowbrown/mtgcardcollection/releases/latest/download/MTGCardCollection-Mac.zip">MTG Card Collection for Mac</a> &middot; 95 MB (works on Apple Silicon and Intel Macs).</li>
+        <li>Double-click the download to unzip it.</li>
+        <li>Open <strong>Terminal</strong> (Applications &rsaquo; Utilities). Type <code>bash</code> and a space, drag <strong>install-on-mac.sh</strong> from the unzipped folder into the Terminal window, and press Return. It installs <strong>MTG Card Collection</strong> in Applications and starts it.</li>
+      </ol>
+      <div class="note"><strong>For one-click scanning on a Mac,</strong> install Apple's Command Line Tools first (type <code>xcode-select --install</code> in Terminal), then run the install. Without them, scanning goes through Apple's Image Capture app.</div>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11 (64-bit), or macOS 12 or newer</li>
+        <li>About 300 MB of free disk space, plus room for your card pictures</li>
+        <li>For scanning: an Epson ES-400 II document scanner (optional)</li>
+      </ul>
+
+      <h3 class="sub">Where your cards are kept</h3>
+      <p>Each person who uses the app gets their own collection, in one file:</p>
+      <ul class="req">
+        <li>Windows: <code>AppData\Local\MTGCardCollection\AllMyCards.db</code> in your user folder</li>
+        <li>Mac: <code>Library/Application Support/MTGCardCollection/AllMyCards.db</code> in your home folder</li>
+      </ul>
+      <p>Copy that file to back up your collection. It is the same on Windows and Mac: on a Mac, <strong>File &rsaquo; Import Collection</strong> opens one copied from Windows, and <strong>Export a Copy</strong> saves one to take back.</p>
+      <p>Updating or uninstalling the app never deletes your collection.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta band">
+  <div class="wrap">
+    <h2>Start your collection</h2>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/mtgcardcollection/releases/latest/download/MTGCardCollection-Setup.exe">
+        Download for Windows <small>free</small>
+      </a>
+      <a class="btn mac" href="https://github.com/willowbrown/mtgcardcollection/releases/latest/download/MTGCardCollection-Mac.zip">
+        Download for Mac <small>free</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><a href="../">More from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</p>
+    <p>MTG Card Collection is a free fan-made tool. It is not made by or affiliated with Wizards of the Coast. Magic: The Gathering is a trademark of Wizards of the Coast LLC.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  const box = document.getElementById('lightbox');
+  document.querySelectorAll('img.zoom').forEach(img => img.addEventListener('click', () => {
+    box.querySelector('img').src = img.src;
+    box.querySelector('img').alt = img.alt;
+    box.classList.add('open');
+  }));
+  box.addEventListener('click', () => box.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
