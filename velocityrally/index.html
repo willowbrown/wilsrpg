@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity Rally 3D – a 3D arcade racer | WilBrown Creative</title>
+<meta name="description" content="Velocity Rally 3D is a free 3D arcade racer for Windows: 6 courses, 5 AI rivals, rolling hazards, and controller support.">
+<meta property="og:title" content="Velocity Rally 3D">
+<meta property="og:description" content="Free for Windows: race 5 rivals across 6 courses, from Green Valley to Neon City.">
+<meta property="og:image" content="https://wilbrown.net/vr-neon-city.jpg">
+<link rel="icon" href="../vr-cover.jpg">
+<style>
+  :root {
+    --ink: #1d1b2e;
+    --ink-soft: #55526b;
+    --paper: #f6f5fa;
+    --card: #ffffff;
+    --accent: #e0245e;
+    --accent-dark: #a8123f;
+    --cyan: #2ad4e8;
+    --gold: #ffd23f;
+    --line: #e2e0ec;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--accent-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; opacity: .9; }
+
+  .hero {
+    position: relative; min-height: 88vh; display: flex; align-items: flex-end; color: #fff;
+    background: #0d0b1a url("../vr-neon-city.jpg") center 60% / cover no-repeat;
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,24,.6) 0%, rgba(10,8,24,.05) 35%, rgba(10,8,24,.9) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-bottom: 64px; }
+  .hero h1 { font-size: clamp(2.8rem, 8vw, 5.2rem); line-height: 1; margin: 0 0 12px; letter-spacing: -.02em; text-shadow: 0 3px 18px rgba(0,0,0,.5); }
+  .hero h1 span { color: var(--cyan); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.4vw, 1.4rem); max-width: 42ch; margin: 0 0 28px; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a2000; text-decoration: none; font-weight: 700; font-size: 1.2rem;
+    padding: 16px 30px; border-radius: 999px; box-shadow: 0 6px 0 #b8901a, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b8901a, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .alt { display: block; margin-top: 16px; font-size: .95rem; color: #dcdcf0; }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 60ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--accent-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .course { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .course img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; cursor: zoom-in; }
+  .course div { padding: 12px 16px 14px; }
+  .course h3 { margin: 0 0 2px; font-size: 1.05rem; }
+  .course p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+
+  .band { background: #ecebf4; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  .note { background: #fff7df; border: 1px solid #f0d998; border-radius: 12px; padding: 12px 16px; margin-top: 16px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+
+  table.keys { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  table.keys th, table.keys td { text-align: left; padding: 9px 16px; border-bottom: 1px solid var(--line); }
+  table.keys th { background: #fde6ee; color: var(--accent-dark); font-weight: 600; }
+  table.keys tr:last-child td { border-bottom: 0; }
+  table.keys td:first-child { font-weight: 600; }
+
+  .cta { text-align: center; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(8,6,18,.92); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#courses">Courses</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Velocity Rally <span>3D</span></h1>
+    <p class="tag">Race five rivals over three laps, on six courses from sunny hills to a glowing neon city.</p>
+    <a class="btn" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-Windows.zip">
+      Download free for Windows <small>30 MB</small>
+    </a>
+    <span class="alt">No installer: unzip it and run VelocityRally.exe.</span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Start your engines</h2>
+    <p class="lead">A quick-to-play arcade racer. Pick a course, pick a difficulty, and go.</p>
+    <div class="features">
+      <div class="feature"><h3>6 courses</h3><p>Each with its own look, grip and hazards, from rolling barrels to giant snowballs and molten lava balls.</p></div>
+      <div class="feature"><h3>5 AI rivals</h3><p>They brake for corners, dodge obstacles and pass slower cars. Three difficulty levels: Easy, Normal and Hard.</p></div>
+      <div class="feature"><h3>Beat your best</h3><p>Your best time on every course is saved, so there's always a lap to beat.</p></div>
+      <div class="feature"><h3>Two cameras</h3><p>Race from behind the car or from the hood, and switch any time.</p></div>
+      <div class="feature"><h3>Controller ready</h3><p>Plug in an Xbox or PlayStation controller any time, with analog triggers for the gas and brake.</p></div>
+      <div class="feature"><h3>Small and quick</h3><p>A 30 MB download with nothing to install. Unzip and race.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="courses" class="band">
+  <div class="wrap">
+    <h2>The courses</h2>
+    <p class="lead">Click any picture to see it bigger.</p>
+    <div class="courses">
+      <div class="course"><img src="../vr-green-valley.jpg" alt="Racing through Green Valley"><div><h3>1. Green Valley</h3><p>Rolling hills, barrels, tire stacks and haystacks.</p></div></div>
+      <div class="course"><img src="../vr-desert-canyon.jpg" alt="Racing through Desert Canyon"><div><h3>2. Desert Canyon</h3><p>Sandstone buttes and boulders that roll across the road.</p></div></div>
+      <div class="course"><img src="../vr-snowy-peaks.jpg" alt="Racing on Snowy Peaks"><div><h3>3. Snowy Peaks</h3><p>Icy and slippery, with giant rolling snowballs.</p></div></div>
+      <div class="course"><img src="../vr-neon-city.jpg" alt="Racing at night through Neon City"><div><h3>4. Neon City</h3><p>A night race between glowing towers, with sliding rollers.</p></div></div>
+      <div class="course"><img src="../vr-volcano-ring.jpg" alt="Racing around Volcano Ring"><div><h3>5. Volcano Ring</h3><p>Lava pools, molten balls and rollers.</p></div></div>
+      <div class="course"><img src="../vr-twilight-coast.jpg" alt="Racing along Twilight Coast"><div><h3>6. Twilight Coast</h3><p>The longest course, lined with palms, with the most hazards.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap two">
+    <div>
+      <h2>How to play</h2>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Unzip the whole folder somewhere like your <strong>Desktop</strong> or <strong>Documents</strong>. Your best times are saved in it.</li>
+        <li>Double-click <strong>VelocityRally.exe</strong>.</li>
+      </ol>
+      <div class="note"><strong>Seeing "Windows protected your PC"?</strong> That appears for games from independent developers. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</div>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11 (64-bit)</li>
+        <li>About 100 MB of free disk space</li>
+        <li>Keyboard, or an Xbox / PlayStation controller</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Controls</h2>
+    <p class="lead">Keyboard, or any Xbox or PlayStation controller.</p>
+    <table class="keys">
+      <tr><th>Action</th><th>Keyboard</th><th>Xbox</th><th>PlayStation</th></tr>
+      <tr><td>Accelerate</td><td>W / Up</td><td>RT, A or RB</td><td>R2, Cross or R1</td></tr>
+      <tr><td>Brake / reverse</td><td>S / Down / Space</td><td>LT, X or LB</td><td>L2, Square or L1</td></tr>
+      <tr><td>Steer</td><td>A / D or Left / Right</td><td>Left stick / D-pad</td><td>Left stick / D-pad</td></tr>
+      <tr><td>Change camera</td><td>C</td><td>Y</td><td>Triangle</td></tr>
+      <tr><td>Reset car</td><td>R</td><td>Back</td><td>Share</td></tr>
+      <tr><td>Pause</td><td>P / Esc</td><td>Start</td><td>Options</td></tr>
+      <tr><td>Full screen</td><td>F11 or Alt+Enter</td><td colspan="2">Y / Triangle on the main menu</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to race?</h2>
+    <a class="btn" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-Windows.zip">
+      Download Velocity Rally 3D <small>free</small>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  const box = document.getElementById('lightbox');
+  document.querySelectorAll('.course img').forEach(img => img.addEventListener('click', () => {
+    box.querySelector('img').src = img.src;
+    box.querySelector('img').alt = img.alt;
+    box.classList.add('open');
+  }));
+  box.addEventListener('click', () => box.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
