@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WilsRPG – a cozy 3D RPG | WilBrown Creative</title>
-<meta name="description" content="WilsRPG is a free, cozy 3D action RPG for Windows: 13 classes, 69 quests, dungeons, bosses, and griffins and dragons to ride.">
-<meta property="og:title" content="WilsRPG – a cozy 3D RPG">
-<meta property="og:description" content="Free for Windows: 13 classes, 69 quests, dungeons, bosses, and griffins and dragons to ride.">
+<title>WilBrown Creative – Free Games and Apps</title>
+<meta name="description" content="Free games and apps from WilBrown Creative: WilsRPG, a cozy 3D RPG; Velocity Rally 3D, an arcade racer; Emberdeep, a dungeon crawler; Ogre Falls, a fantasy RPG; and MTG Card Collection, an app for your Magic cards.">
+<meta property="og:title" content="WilBrown Creative">
+<meta property="og:description" content="Free games and apps: WilsRPG, Velocity Rally 3D, Emberdeep, Ogre Falls and MTG Card Collection.">
 <meta property="og:image" content="https://wilbrown.net/dragon.jpg">
-<link rel="icon" href="../cover.jpg">
+<link rel="icon" href="cover.jpg">
 <style>
   :root {
     --ink: #2b2140;
@@ -21,7 +21,6 @@
     --line: #e7dfcf;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
@@ -32,215 +31,129 @@
   a { color: var(--violet); }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  header.top {
-    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 28px; color: #fff; font-weight: 600; letter-spacing: .02em;
-  }
-  header.top a.home { color: #fff; text-decoration: none; }
-  header.top a.home:hover { text-decoration: underline; }
-  header.top nav a { color: #fff; text-decoration: none; margin-left: 22px; opacity: .9; }
-  header.top nav a:hover { opacity: 1; text-decoration: underline; }
-
-  .hero {
-    position: relative; min-height: 88vh; display: flex; align-items: flex-end;
-    background: #1b1530 url("../dragon.jpg") center 35% / cover no-repeat;
+  header.intro {
+    background: linear-gradient(160deg, #2a1f4d 0%, #4f3891 55%, #6b4fb8 100%);
     color: #fff;
+    padding: 72px 0 84px;
   }
-  .hero::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(20,14,40,.55) 0%, rgba(20,14,40,.05) 35%, rgba(20,14,40,.85) 100%);
+  header.intro .brand { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; opacity: .8; margin: 0 0 14px; }
+  header.intro h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.05; margin: 0 0 14px; letter-spacing: -.02em; }
+  header.intro p { font-size: 1.2rem; max-width: 46ch; margin: 0; opacity: .92; }
+
+  main { padding: 0 0 72px; }
+  .games {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px;
+    margin-top: -48px;
   }
-  .hero .wrap { position: relative; z-index: 1; padding-bottom: 64px; }
-  .hero h1 { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; margin: 0 0 12px; letter-spacing: -.02em; text-shadow: 0 3px 18px rgba(0,0,0,.45); }
-  .hero p.tag { font-size: clamp(1.1rem, 2.4vw, 1.45rem); max-width: 40ch; margin: 0 0 28px; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
 
-  .btn {
-    display: inline-flex; align-items: center; gap: 12px;
-    background: var(--gold); color: #2a1d00; text-decoration: none; font-weight: 700;
-    font-size: 1.2rem; padding: 16px 30px; border-radius: 999px;
-    box-shadow: 0 6px 0 #b9851b, 0 10px 24px rgba(0,0,0,.3);
-    transition: transform .08s ease, box-shadow .08s ease;
+  /* One card per game */
+  .game {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    box-shadow: 0 10px 28px rgba(43,33,64,.12);
+    transition: transform .15s ease, box-shadow .15s ease;
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b9851b, 0 4px 10px rgba(0,0,0,.3); }
-  .btn.mac { background: #fff; color: var(--violet-dark); box-shadow: 0 6px 0 #c9bde6, 0 10px 24px rgba(0,0,0,.3); margin-left: 12px; }
-  .btn.mac:active { box-shadow: 0 2px 0 #c9bde6, 0 4px 10px rgba(0,0,0,.3); }
-  @media (max-width: 560px) { .btn.mac { margin: 14px 0 0; } }
-  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
-  .alt { display: block; margin-top: 16px; font-size: .95rem; color: #e9e2ff; }
-  .alt a { color: #fff; }
+  a.game:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(43,33,64,.18); }
+  .game img { width: 100%; aspect-ratio: 630 / 500; object-fit: cover; display: block; }
+  .game .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .game h2 { margin: 0; font-size: 1.5rem; }
+  .game p { margin: 0; color: var(--ink-soft); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: .8rem; background: #efe8fa; color: var(--violet-dark); padding: 2px 10px; border-radius: 999px; }
+  .game .go {
+    margin-top: auto; align-self: flex-start;
+    background: var(--gold); color: #2a1d00; font-weight: 700; padding: 10px 20px; border-radius: 999px;
+    box-shadow: 0 4px 0 #b9851b;
+  }
 
-  section { padding: 72px 0; }
-  section h2 { font-size: 2rem; margin: 0 0 8px; }
-  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 60ch; }
+  /* Placeholder card until the next game is ready */
+  .game.soon { border-style: dashed; box-shadow: none; background: transparent; align-items: center; justify-content: center; text-align: center; min-height: 320px; }
+  .game.soon .body { justify-content: center; align-items: center; }
+  .game.soon h2 { color: var(--ink-soft); font-size: 1.25rem; }
 
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 18px; }
-  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--violet-dark); }
-  .feature p { margin: 0; color: var(--ink-soft); }
-
-  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .shots img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; }
-  .shots img.wide { grid-column: span 2; }
-  @media (max-width: 680px) { .shots { grid-template-columns: 1fr; } .shots img.wide { grid-column: auto; } }
-
-  .band { background: #f2ecdf; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
-  ol.steps { padding-left: 1.2em; margin: 0; }
-  ol.steps li { margin-bottom: 10px; }
-  .note { background: #fff7df; border: 1px solid #f0d998; border-radius: 12px; padding: 12px 16px; margin-top: 16px; font-size: .95rem; }
-  ul.req { padding-left: 1.2em; margin: 0; }
-
-  table.keys { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
-  table.keys th, table.keys td { text-align: left; padding: 9px 16px; border-bottom: 1px solid var(--line); }
-  table.keys th { background: #efe8fa; color: var(--violet-dark); font-weight: 600; }
-  table.keys tr:last-child td { border-bottom: 0; }
-  table.keys td:first-child { font-weight: 600; }
-
-  .cta { text-align: center; }
-  .cta .btn { margin-top: 8px; }
-
-  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
-
-  .lightbox { position: fixed; inset: 0; background: rgba(10,6,22,.92); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
-  .lightbox.open { display: flex; }
-  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  footer { padding: 28px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <a class="home" href="../">&larr; WilBrown Creative</a>
-  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a></nav>
+<header class="intro">
+  <div class="wrap">
+    <p class="brand">WilBrown Creative</p>
+    <h1>Free Games and Apps</h1>
+    <p>Cozy adventures to download and play, and a few handy apps. Pick one to see more.</p>
+  </div>
 </header>
 
-<div class="hero">
+<main>
   <div class="wrap">
-    <h1>WilsRPG</h1>
-    <p class="tag">A cozy 3D adventure. Pick your hero, take on 69 quests, and fly over the valley on a griffin or a dragon.</p>
-    <a class="btn" href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Setup.exe">
-      Download free for Windows <small>250 MB</small>
-    </a>
-    <a class="btn mac" href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Mac-Intel.dmg">
-      Download for Mac <small>Intel &middot; 140 MB</small>
-    </a>
-    <span class="alt">Prefer no installer? <a href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Windows.zip">Get the zip</a> (308 MB): unzip it and run WilsRPG.exe.</span>
-    <span class="alt">The Mac version is for Intel Macs. Apple Silicon Macs (M1 and newer): coming soon.</span>
-  </div>
-</div>
+    <div class="games">
 
-<section id="features">
-  <div class="wrap">
-    <h2>What's inside</h2>
-    <p class="lead">Help the towns of the green valley and the snowy Frostpine Highlands, one quest at a time.</p>
-    <div class="features">
-      <div class="feature"><h3>13 classes</h3><p>Warrior, Hunter, Mage, Cleric, Gunslinger, Rogue, Paladin, Necromancer, Druid, Bard, Monk, Ranger or Berserker, each with its own gear and perks.</p></div>
-      <div class="feature"><h3>69 quests</h3><p>Every quest has its own monster to hunt or treasure to gather: slimes, wisps, golems, seashells, moonshrooms, ember stones and more.</p></div>
-      <div class="feature"><h3>Bosses &amp; dungeons</h3><p>Face the Bog Mother, the Tide Titan, the Frozen Leviathan and more, and fight through five dungeons to the master on its throne.</p></div>
-      <div class="feature"><h3>Gear to find</h3><p>Swords, axes, maces, staves, bows, crossbows and guns; cloth, leather, chain mail and plate. Every boss drops a rare item. Swap gear anywhere.</p></div>
-      <div class="feature"><h3>Mounts that fly</h3><p>Ride a horse, an ostrich or a turtle, or take to the skies on a griffin or a dragon.</p></div>
-      <div class="feature"><h3>Never lose progress</h3><p>Save at any inn, autosave as you play, and load any save at any time from the menu.</p></div>
+      <!-- To add a game: copy this whole <a class="game"> block, change the folder, picture, name, text and tags,
+           and make a page for it in its own folder (like wilsrpg/index.html). -->
+      <a class="game" href="wilsrpg/">
+        <img src="cover.jpg" alt="Riding a dragon over the town of Puffwood in WilsRPG">
+        <div class="body">
+          <h2>WilsRPG</h2>
+          <p>A cozy 3D RPG: 13 classes, 69 quests, dungeons, bosses, and griffins and dragons to ride.</p>
+          <div class="tags"><span>RPG</span><span>3D</span><span>Adventure</span><span>Windows</span></div>
+          <span class="go">See the game &rarr;</span>
+        </div>
+      </a>
+
+      <a class="game" href="velocityrally/">
+        <img src="vr-cover.jpg" alt="Racing at night through Neon City in Velocity Rally 3D">
+        <div class="body">
+          <h2>Velocity Rally 3D</h2>
+          <p>A 3D arcade racer: race 5 rivals over 3 laps on 6 courses, from Green Valley to Neon City.</p>
+          <div class="tags"><span>Racing</span><span>3D</span><span>Arcade</span><span>Windows</span></div>
+          <span class="go">See the game &rarr;</span>
+        </div>
+      </a>
+
+      <a class="game" href="emberdeep/">
+        <img src="ed-cover.jpg" alt="The Emberdeep title screen">
+        <div class="body">
+          <h2>Emberdeep</h2>
+          <p>A first-person dungeon crawler: fight down 12 floors past 12 bosses to claim the Ember Amulet.</p>
+          <div class="tags"><span>Dungeon crawler</span><span>First-person</span><span>Windows</span><span>Mac</span></div>
+          <span class="go">See the game &rarr;</span>
+        </div>
+      </a>
+
+      <a class="game" href="ogrefalls/">
+        <img src="of-cover.jpg" alt="A mage in the market square of Millbrook in Ogre Falls">
+        <div class="body">
+          <h2>Ogre Falls</h2>
+          <p>A 3D fantasy RPG: choose your class, hire a party, and cross the sea to bring down the Ogre King. Online co-op with a friend.</p>
+          <div class="tags"><span>RPG</span><span>3D</span><span>Co-op</span><span>Windows</span></div>
+          <span class="go">See the game &rarr;</span>
+        </div>
+      </a>
+
+      <a class="game" href="mtgcardcollection/">
+        <img src="mtg-cover.jpg" alt="The MTG Card Collection card list with a picture of each card">
+        <div class="body">
+          <h2>MTG Card Collection</h2>
+          <p>An app to catalogue your Magic: The Gathering cards: pictures, sets, values, searches, a mana calculator and one-click scanning.</p>
+          <div class="tags"><span>App</span><span>Collection</span><span>Windows</span><span>Mac</span></div>
+          <span class="go">See the app &rarr;</span>
+        </div>
+      </a>
+
+      <div class="game soon">
+        <div class="body">
+          <h2>More games coming soon</h2>
+          <p>Check back later.</p>
+        </div>
+      </div>
+
     </div>
   </div>
-</section>
-
-<section id="screens" class="band">
-  <div class="wrap">
-    <h2>Screenshots</h2>
-    <p class="lead">Click any picture to see it bigger.</p>
-    <div class="shots">
-      <img class="wide" src="../griffin.jpg" alt="Flying over the valley on a griffin">
-      <img src="../puffwood.jpg" alt="Walking into the town of Puffwood">
-      <img src="../frostford.jpg" alt="The snowy town of Frostford in the Frostpine Highlands">
-      <img src="../equipment.jpg" alt="The Equipment screen, swapping weapons and armor">
-      <img src="../dragon.jpg" alt="Riding a dragon over Puffwood">
-    </div>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap two">
-    <div>
-      <h2>How to install</h2>
-      <ol class="steps">
-        <li>Click <strong>Download free for Windows</strong> above.</li>
-        <li>Open <strong>WilsRPG-Setup.exe</strong> and follow the steps.</li>
-        <li>Start the game from the desktop shortcut or the Start menu.</li>
-      </ol>
-      <div class="note"><strong>Seeing "Windows protected your PC"?</strong> That appears for games from independent developers. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</div>
-      <h3 style="margin:24px 0 8px">On a Mac (Intel)</h3>
-      <ol class="steps">
-        <li>Click <strong>Download for Mac</strong> above.</li>
-        <li>Open <strong>WilsRPG-Mac-Intel.dmg</strong> and drag <strong>WilsRPG</strong> into <strong>Applications</strong>.</li>
-        <li>The first time, right-click <strong>WilsRPG</strong> in Applications, choose <strong>Open</strong>, then <strong>Open</strong> again. After that it opens normally.</li>
-      </ol>
-    </div>
-    <div>
-      <h2>What you need</h2>
-      <ul class="req">
-        <li>Windows 10 or 11 (64-bit), or an Intel Mac (tested on macOS Sequoia)</li>
-        <li>A DirectX 12 graphics card (on a Mac: Metal graphics)</li>
-        <li>About 1 GB of free disk space</li>
-        <li>Keyboard and mouse, or a controller</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Controls</h2>
-    <p class="lead">Play with keyboard and mouse or a controller.</p>
-    <table class="keys">
-      <tr><th>Action</th><th>Keyboard / mouse</th><th>Controller</th></tr>
-      <tr><td>Move</td><td>W A S D</td><td>Left stick</td></tr>
-      <tr><td>Camera</td><td>Mouse</td><td>Right stick</td></tr>
-      <tr><td>Jump / fly up</td><td>Space</td><td>A</td></tr>
-      <tr><td>Attack</td><td>Left click</td><td>X or RT</td></tr>
-      <tr><td>Spin attack</td><td>Right click</td><td>B or RB</td></tr>
-      <tr><td>Sprint</td><td>Shift</td><td>LT</td></tr>
-      <tr><td>Potion</td><td>Q</td><td>Y</td></tr>
-      <tr><td>Talk / shop</td><td>E</td><td>LB</td></tr>
-      <tr><td>Equipment</td><td>I</td><td>Start &rsaquo; Equipment</td></tr>
-      <tr><td>Ride / get off</td><td>R</td><td>D-pad left</td></tr>
-      <tr><td>Fly down</td><td>Ctrl or C</td><td>R3</td></tr>
-      <tr><td>Map / world map</td><td>M / Tab</td><td>D-pad down / right</td></tr>
-      <tr><td>Menu</td><td>Esc</td><td>Start</td></tr>
-    </table>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <h2>Ready for an adventure?</h2>
-    <a class="btn" href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Setup.exe">
-      Download WilsRPG <small>free</small>
-    </a>
-    <a class="btn mac" href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Mac-Intel.dmg" style="border:1px solid var(--line)">
-      Download for Mac <small>Intel</small>
-    </a>
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="wrap">
-    People and animal models by Quaternius, and the dragon ("Low Poly Ice Dragon") by xTerryx, shared as free public-domain (CC0) art.<br>
-    <a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative
-  </div>
+  <div class="wrap">&copy; 2026 WilBrown Creative</div>
 </footer>
 
-<div class="lightbox" id="lightbox"><img alt=""></div>
-<script>
-  const box = document.getElementById('lightbox');
-  document.querySelectorAll('.shots img').forEach(img => img.addEventListener('click', () => {
-    box.querySelector('img').src = img.src;
-    box.querySelector('img').alt = img.alt;
-    box.classList.add('open');
-  }));
-  box.addEventListener('click', () => box.classList.remove('open'));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
-</script>
 </body>
 </html>
