@@ -64,6 +64,9 @@
   }
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b9851b, 0 4px 10px rgba(0,0,0,.3); }
+  .btn.mac { background: #fff; color: var(--violet-dark); box-shadow: 0 6px 0 #c9bde6, 0 10px 24px rgba(0,0,0,.3); margin-left: 12px; }
+  .btn.mac:active { box-shadow: 0 2px 0 #c9bde6, 0 4px 10px rgba(0,0,0,.3); }
+  @media (max-width: 560px) { .btn.mac { margin: 14px 0 0; } }
   .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
   .alt { display: block; margin-top: 16px; font-size: .95rem; color: #e9e2ff; }
   .alt a { color: #fff; }
@@ -120,7 +123,11 @@
     <a class="btn" href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Setup.exe">
       Download free for Windows <small>250 MB</small>
     </a>
+    <a class="btn mac" href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Mac-Intel.dmg">
+      Download for Mac <small>Intel &middot; 140 MB</small>
+    </a>
     <span class="alt">Prefer no installer? <a href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Windows.zip">Get the zip</a> (308 MB): unzip it and run WilsRPG.exe.</span>
+    <span class="alt">The Mac version is for Intel Macs. Apple Silicon Macs (M1 and newer): coming soon.</span>
   </div>
 </div>
 
@@ -163,12 +170,18 @@
         <li>Start the game from the desktop shortcut or the Start menu.</li>
       </ol>
       <div class="note"><strong>Seeing "Windows protected your PC"?</strong> That appears for games from independent developers. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</div>
+      <h3 style="margin:24px 0 8px">On a Mac (Intel)</h3>
+      <ol class="steps">
+        <li>Click <strong>Download for Mac</strong> above.</li>
+        <li>Open <strong>WilsRPG-Mac-Intel.dmg</strong> and drag <strong>WilsRPG</strong> into <strong>Applications</strong>.</li>
+        <li>The first time, right-click <strong>WilsRPG</strong> in Applications, choose <strong>Open</strong>, then <strong>Open</strong> again. After that it opens normally.</li>
+      </ol>
     </div>
     <div>
       <h2>What you need</h2>
       <ul class="req">
-        <li>Windows 10 or 11 (64-bit)</li>
-        <li>A DirectX 12 graphics card</li>
+        <li>Windows 10 or 11 (64-bit), or an Intel Mac (tested on macOS Sequoia)</li>
+        <li>A DirectX 12 graphics card (on a Mac: Metal graphics)</li>
         <li>About 1 GB of free disk space</li>
         <li>Keyboard and mouse, or a controller</li>
       </ul>
@@ -204,6 +217,9 @@
     <h2>Ready for an adventure?</h2>
     <a class="btn" href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Setup.exe">
       Download WilsRPG <small>free</small>
+    </a>
+    <a class="btn mac" href="https://github.com/willowbrown/wilsrpg/releases/latest/download/WilsRPG-Mac-Intel.dmg" style="border:1px solid var(--line)">
+      Download for Mac <small>Intel</small>
     </a>
   </div>
 </section>
