@@ -58,6 +58,9 @@
   .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .btn.mac { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; font-size: 1rem; padding: 12px 20px; border: 1px solid rgba(255,255,255,.35); }
   .btn.mac:hover { background: rgba(255,255,255,.24); }
+  .btn.mac.dark { background: var(--ink); border-color: var(--ink); }
+  .btn.mac.dark:hover { background: #34304f; }
+  .cta .downloads { justify-content: center; }
   h3.sub { margin: 26px 0 8px; font-size: 1.15rem; }
   .alt { display: block; margin-top: 16px; font-size: .95rem; color: #dcdcf0; }
 
@@ -114,9 +117,10 @@
       <a class="btn" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-Windows.zip">
         Download free for Windows <small>30 MB</small>
       </a>
-      <a class="btn mac" href="#mac">Mac version &darr;</a>
+      <a class="btn mac" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-macOS-Intel.tar.gz">Download for Mac (Intel) <small>31 MB</small></a>
+      <a class="btn mac" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-macOS-AppleSilicon.tar.gz">Download for Mac (Apple Silicon) <small>29 MB</small></a>
     </div>
-    <span class="alt">No installer: unzip it and run VelocityRally.exe. On a Mac, see the Mac steps below.</span>
+    <span class="alt">No installer: unzip it and run VelocityRally.exe. Mac: not sure which one? Apple menu &rsaquo; About This Mac. <a href="#mac" style="color:#fff">Mac install steps</a>.</span>
   </div>
 </div>
 
@@ -203,9 +207,13 @@
 <section class="cta">
   <div class="wrap">
     <h2>Ready to race?</h2>
-    <a class="btn" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-Windows.zip">
-      Download Velocity Rally 3D <small>free</small>
-    </a>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-Windows.zip">
+        Download for Windows <small>free</small>
+      </a>
+      <a class="btn mac dark" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-macOS-Intel.tar.gz">Mac (Intel)</a>
+      <a class="btn mac dark" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-macOS-AppleSilicon.tar.gz">Mac (Apple Silicon)</a>
+    </div>
   </div>
 </section>
 
