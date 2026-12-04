@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ogre Falls – a 3D fantasy RPG | WilBrown Creative</title>
-<meta name="description" content="Ogre Falls is a free 3D fantasy RPG for Windows: choose your class, hire a party, and cross the sea to bring down the Ogre King. Play alone or online with a friend.">
+<meta name="description" content="Ogre Falls is a free 3D fantasy RPG for Windows and Mac: choose your class, hire a party, and cross the sea to bring down the Ogre King. Play alone or online with a friend.">
 <meta property="og:title" content="Ogre Falls">
-<meta property="og:description" content="Two continents. One Ogre King. Gather a party and bring him down. Free for Windows.">
+<meta property="og:description" content="Two continents. One Ogre King. Gather a party and bring him down. Free for Windows and Mac.">
 <meta property="og:image" content="https://wilbrown.net/of-banner.jpg">
 <link rel="icon" href="../of-cover.jpg">
 <style>
@@ -54,8 +54,13 @@
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b48d1a, 0 4px 10px rgba(0,0,0,.3); }
   .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .btn.mac { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; font-size: 1rem; padding: 12px 20px; border: 1px solid rgba(255,255,255,.35); margin-left: 10px; }
+  .btn.mac:hover { background: rgba(255,255,255,.24); }
+  .cta .btn.mac { background: #2f4a6a; border: 0; }
+  @media (max-width: 560px) { .btn.mac { margin: 14px 0 0; } }
   .alt { display: block; margin-top: 16px; font-size: .95rem; color: #e4ecde; }
 
+  h3.sub { margin: 26px 0 8px; font-size: 1.15rem; }
   section { padding: 72px 0; }
   section h2 { font-size: 2rem; margin: 0 0 8px; }
   section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 62ch; }
@@ -114,6 +119,7 @@
     <a class="btn" href="https://github.com/willowbrown/ogrefalls/releases/latest/download/OgreFalls-Setup.exe">
       Download free for Windows <small>26 MB</small>
     </a>
+    <a class="btn mac" href="#mac">Mac version &darr;</a>
     <span class="alt">Play alone, or online with a friend.</span>
   </div>
 </div>
@@ -172,6 +178,7 @@
   <div class="wrap two">
     <div>
       <h2>How to install</h2>
+      <h3 class="sub">Windows</h3>
       <ol class="steps">
         <li>Click <strong>Download free for Windows</strong> above.</li>
         <li>Open <strong>OgreFalls-Setup.exe</strong> and follow the steps.</li>
@@ -179,11 +186,22 @@
       </ol>
       <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for games from independent developers.</div>
       <div class="note"><strong>Playing online with a friend?</strong> The host chooses <strong>Host co-op</strong> in the pause menu, and the friend picks <strong>Join a friend's game</strong> on the title screen. If Windows asks whether Ogre Falls may use the network, click <strong>Allow</strong>.</div>
+
+      <h3 class="sub" id="mac">Mac</h3>
+      <ol class="steps">
+        <li>Download the right one for your Mac (Apple menu &rsaquo; <strong>About This Mac</strong> tells you which):<br>
+          <a href="https://github.com/willowbrown/ogrefalls/releases/latest/download/OgreFalls-macOS-AppleSilicon.tar.gz">Apple Silicon (M1, M2, M3, M4…)</a> &middot; 29 MB<br>
+          <a href="https://github.com/willowbrown/ogrefalls/releases/latest/download/OgreFalls-macOS-Intel.tar.gz">Intel</a> &middot; 32 MB</li>
+        <li>Double-click the download to unpack <strong>OgreFalls</strong>, and drag it into your <strong>Applications</strong> folder.</li>
+        <li>The first time, <strong>right-click</strong> OgreFalls and choose <strong>Open</strong>, then <strong>Open</strong> again.</li>
+      </ol>
+      <div class="note"><strong>Mac says it can't be opened?</strong> Go to <strong>System Settings &rsaquo; Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to OgreFalls.</div>
+      <div class="note"><strong>On a Mac, the bosses speak in text.</strong> Their spoken voices use the speech built into Windows, so on a Mac what they say appears in the message log instead.</div>
     </div>
     <div>
       <h2>What you need</h2>
       <ul class="req">
-        <li>Windows 10 or 11 (64-bit)</li>
+        <li>Windows 10 or 11 (64-bit), or macOS</li>
         <li>About 100 MB of free disk space</li>
         <li>Keyboard and mouse, or a controller</li>
       </ul>
@@ -221,6 +239,7 @@
     <a class="btn" href="https://github.com/willowbrown/ogrefalls/releases/latest/download/OgreFalls-Setup.exe">
       Download Ogre Falls <small>free</small>
     </a>
+    <a class="btn mac" href="#mac">Mac version &darr;</a>
   </div>
 </section>
 
