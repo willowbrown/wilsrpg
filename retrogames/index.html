@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Retro Games Collection – keep track of your games | WilBrown Creative</title>
-<meta name="description" content="My Retro Games Collection is a free Windows app to catalogue your video games: box art, what you paid, eBay values, star ratings, where each game is kept, and what your collection is worth.">
+<meta name="description" content="My Retro Games Collection is a free app for Windows and Mac to catalogue your video games: box art, what you paid, eBay values, star ratings, where each game is kept, and what your collection is worth.">
 <meta property="og:title" content="My Retro Games Collection">
-<meta property="og:description" content="Catalogue your video game collection. Free for Windows.">
+<meta property="og:description" content="Catalogue your video game collection. Free for Windows and Mac.">
 <meta property="og:image" content="https://wilbrown.net/rg-cover.jpg">
 <link rel="icon" href="../rg-cover.jpg">
 <style>
@@ -57,6 +57,9 @@
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98f14, 0 4px 10px rgba(0,0,0,.3); }
   .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .btn.mac { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; font-size: 1rem; padding: 12px 20px; border: 1px solid rgba(255,255,255,.35); }
+  .btn.mac:hover { background: rgba(255,255,255,.24); }
+  .cta .btn.mac { background: var(--green); border: 0; }
 
   section { padding: 72px 0; }
   section h2 { font-size: 2rem; margin: 0 0 8px; }
@@ -111,6 +114,7 @@
         <a class="btn" href="https://github.com/willowbrown/retrogamescollection/releases/latest/download/MyRetroGamesCollection-Setup.exe">
           Download free for Windows <small>Version 1.0 &middot; 5 MB</small>
         </a>
+        <a class="btn mac" href="#mac">Mac version &darr;</a>
       </div>
     </div>
     <img class="zoom" src="../rg-main.jpg" alt="My Retro Games Collection: the game list on the left, the selected game's box art, console and star rating on the right">
@@ -161,26 +165,36 @@
   <div class="wrap two">
     <div>
       <h2>How to install</h2>
+      <h3 class="sub">Windows</h3>
       <ol class="steps">
         <li>Click <strong>Download free for Windows</strong> above.</li>
         <li>Open <strong>MyRetroGamesCollection-Setup.exe</strong> and follow the steps.</li>
         <li>Start <strong>My Retro Games Collection</strong> from the Start menu, and click <strong>Add Game(s) to Collection</strong>.</li>
       </ol>
       <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for programs from independent developers.</div>
+
+      <h3 class="sub" id="mac">Mac</h3>
+      <ol class="steps">
+        <li>Download <a href="https://github.com/willowbrown/retrogamescollection/releases/latest/download/MyRetroGamesCollection-Mac.zip">My Retro Games Collection for Mac</a> &middot; 95 MB (works on Apple Silicon and Intel Macs).</li>
+        <li>Double-click the download to unzip it.</li>
+        <li>Open <strong>Terminal</strong> (Applications &rsaquo; Utilities). Type <code>bash</code> and a space, drag <strong>install-on-mac.sh</strong> from the unzipped folder into the Terminal window, and press Return. It installs <strong>My Retro Games Collection</strong> in Applications and starts it.</li>
+      </ol>
     </div>
     <div>
       <h2>What you need</h2>
       <ul class="req">
-        <li>Windows 10 or 11 (64-bit)</li>
+        <li>Windows 10 or 11 (64-bit), or macOS 12 or newer</li>
         <li>About 20 MB of free disk space, plus room for your box art pictures</li>
       </ul>
 
       <h3 class="sub">Where your games are kept</h3>
       <p>The app starts with an empty collection. Your games are kept in one file:</p>
       <ul class="req">
-        <li><code>C:\Users\Public\Documents\AllGames.db</code></li>
+        <li>Windows: <code>C:\Users\Public\Documents\AllGames.db</code></li>
+        <li>Mac: <code>Library/Application Support/MyRetroGamesCollection/AllGames.db</code> in your home folder</li>
       </ul>
-      <p>Copy that file to back up your collection. Updating or uninstalling the app never deletes it.</p>
+      <p>Copy that file to back up your collection. It is the same on Windows and Mac: on a Mac, <strong>Import Collection</strong> opens one copied from Windows, and <strong>Export a Copy</strong> saves one to take back.</p>
+      <p>Updating or uninstalling the app never deletes your collection.</p>
     </div>
   </div>
 </section>
@@ -192,13 +206,16 @@
       <a class="btn" href="https://github.com/willowbrown/retrogamescollection/releases/latest/download/MyRetroGamesCollection-Setup.exe">
         Download for Windows <small>free</small>
       </a>
+      <a class="btn mac" href="https://github.com/willowbrown/retrogamescollection/releases/latest/download/MyRetroGamesCollection-Mac.zip">
+        Download for Mac <small>free</small>
+      </a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>My Retro Games Collection 1.0 for Windows</p>
+    <p>My Retro Games Collection 1.0 for Windows and Mac</p>
     <p><a href="../">More from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</p>
     <p>Game names and box art in the screenshots belong to their publishers. eBay is a trademark of eBay Inc.; this app is not made by or affiliated with eBay.</p>
   </div>
