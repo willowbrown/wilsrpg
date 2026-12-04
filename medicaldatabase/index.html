@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Medical Database – your family's health records | WilBrown Creative</title>
+<meta name="description" content="My Medical Database is a free Windows app for your family's medical records: medications, readings, allergies, conditions, doctors, insurance and documents, encrypted and kept on your own PC.">
+<meta property="og:title" content="My Medical Database">
+<meta property="og:description" content="Your family's medical records, encrypted on your own PC. Free for Windows.">
+<meta property="og:image" content="https://wilbrown.net/mmd-cover.jpg">
+<link rel="icon" href="../mmd-cover.jpg">
+<style>
+  :root {
+    --ink: #1a1d2e;
+    --ink-soft: #545a70;
+    --paper: #f2f7f7;
+    --card: #ffffff;
+    --green: #0f766e;
+    --green-dark: #115e59;
+    --gold: #f2c230;
+    --line: #d3e3e2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--green); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; opacity: .9; }
+
+  .hero {
+    position: relative; color: #fff; overflow: hidden;
+    background: linear-gradient(160deg, #062a2a 0%, #115e59 55%, #0f766e 100%);
+    padding: 120px 0 64px;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.04; margin: 0 0 14px; letter-spacing: -.01em; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40ch; margin: 0 0 28px; opacity: .92; }
+  .hero img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.15); cursor: zoom-in; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a2100; text-decoration: none; font-weight: 700; font-size: 1.15rem;
+    padding: 15px 28px; border-radius: 999px; box-shadow: 0 6px 0 #b98f14, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98f14, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 62ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--green-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .band { background: #e3eeed; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shots { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; background: #fff; }
+  .shots figcaption { color: var(--ink-soft); font-size: .92rem; margin-top: 6px; }
+  .shots .stack { display: grid; gap: 16px; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  h3.sub { margin: 26px 0 8px; font-size: 1.15rem; }
+  .note { background: #fff6d6; border: 1px solid #efd88c; border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+  ul.req li { margin-bottom: 6px; }
+  code { background: #e3eeed; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+
+  .cta { text-align: center; }
+  .cta .downloads { justify-content: center; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+  footer p { margin: 4px 0; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(4,18,18,.93); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>My Medical <span>Database</span></h1>
+      <p class="tag">Keep your family's medications, readings, doctors, insurance and medical documents in one place, encrypted and stored only on your own PC.</p>
+      <div class="downloads">
+        <a class="btn" href="https://github.com/willowbrown/My-Medical-Database/releases/download/v1.1.0/My-Medical-Database-v1.1.0-win-x64.zip">
+          Download free for Windows <small>Version 1.1 &middot; 45 MB</small>
+        </a>
+      </div>
+    </div>
+    <img class="zoom" src="../mmd-main.jpg" alt="My Medical Database: the medication list with dosage, frequency, reason and amount on hand for each medicine">
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Your health records, organized</h2>
+    <p class="lead">Each person in your family gets their own profile, with everything in one place for appointments and emergencies.</p>
+    <div class="features">
+      <div class="feature"><h3>Medications</h3><p>Dosage, how often, why it's taken, who prescribed it, which pharmacy fills it, how many are left and when to refill.</p></div>
+      <div class="feature"><h3>Readings</h3><p>Log blood pressure, pulse, weight, oxygen and glucose with the date and time, plus a note.</p></div>
+      <div class="feature"><h3>Allergies and conditions</h3><p>Record allergies, and conditions with their type, severity and the practitioner treating them.</p></div>
+      <div class="feature"><h3>Doctors and pharmacies</h3><p>Keep every practitioner and pharmacy, with contact details, ready to pick when you add a record.</p></div>
+      <div class="feature"><h3>Insurance</h3><p>Medical, dental, vision, prescription, Medicare and more, with start and end dates.</p></div>
+      <div class="feature"><h3>Documents and images</h3><p>Store scans, test results and other files right inside your records.</p></div>
+      <div class="feature"><h3>Notes and family history</h3><p>Write down questions for your next appointment, and keep a family medical history.</p></div>
+      <div class="feature"><h3>Private and encrypted</h3><p>Everything is encrypted (AES-256) and stays on your PC. No account, no cloud, nothing uploaded.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">All screenshots use made-up sample data. Click any picture to see it bigger.</p>
+    <div class="shots">
+      <figure>
+        <img class="zoom" src="../mmd-readings.jpg" alt="The Readings list with date, time, blood pressure, pulse, weight, oxygen, glucose and notes">
+        <figcaption>Readings: blood pressure, pulse, weight, oxygen and glucose over time.</figcaption>
+      </figure>
+      <div class="stack">
+        <figure>
+          <img class="zoom" src="../mmd-add.jpg" alt="The Add Reading Record form with date, time and a box for each measurement">
+          <figcaption>Adding a reading.</figcaption>
+        </figure>
+        <figure>
+          <img class="zoom" src="../mmd-main.jpg" alt="The medication list for a sample profile">
+          <figcaption>The medication list for one profile.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Unzip <strong>My-Medical-Database-v1.1.0-win-x64.zip</strong> to any folder you like.</li>
+        <li>Open <strong>My Medical Database.exe</strong>. The first time, it asks for the first person's details.</li>
+      </ol>
+      <div class="note">Keep <code>My Medical Database.exe</code> and <code>e_sqlite3.dll</code> together in the same folder. <code>e_sqlite3.dll</code> is the encryption engine.</div>
+      <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for programs from independent developers.</div>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11 (64-bit)</li>
+        <li>About 150 MB of free disk space, plus room for your documents</li>
+      </ul>
+
+      <h3 class="sub">Back up your key</h3>
+      <p>Your records are encrypted with a key that only your Windows account can unlock. When the app offers to make a password-protected backup key, say yes, or use <strong>Profile &rarr; Export Backup Key...</strong> later. You'll need it to open your records on a new PC.</p>
+
+      <h3 class="sub">Where your records are kept</h3>
+      <ul class="req">
+        <li><code>C:\Users\Public\Documents\mmd</code></li>
+      </ul>
+      <p>Back up that folder as well as your key. Updating the app never deletes it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta band">
+  <div class="wrap">
+    <h2>Get organized</h2>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/My-Medical-Database/releases/download/v1.1.0/My-Medical-Database-v1.1.0-win-x64.zip">
+        Download for Windows <small>free</small>
+      </a>
+    </div>
+    <p><a href="https://github.com/willowbrown/My-Medical-Database">Source code on GitHub</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>My Medical Database 1.1 for Windows</p>
+    <p><a href="../">More from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</p>
+    <p>For personal record-keeping only. This app doesn't give medical advice; always follow your healthcare provider's guidance.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  const box = document.getElementById('lightbox');
+  document.querySelectorAll('img.zoom').forEach(img => img.addEventListener('click', () => {
+    box.querySelector('img').src = img.src;
+    box.querySelector('img').alt = img.alt;
+    box.classList.add('open');
+  }));
+  box.addEventListener('click', () => box.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
