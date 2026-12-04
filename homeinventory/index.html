@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Inventory Manager – everything in your home, recorded | WilBrown Creative</title>
+<meta name="description" content="Home Inventory Manager is a free Windows and Mac app for recording the things in your home: photos, receipts, serial numbers, values, warranties and repairs, kept on your own computer.">
+<meta property="og:title" content="Home Inventory Manager">
+<meta property="og:description" content="Record everything in your home with photos, values and warranties. Free for Windows and Mac.">
+<meta property="og:image" content="https://wilbrown.net/him-cover.jpg">
+<link rel="icon" href="../him-cover.jpg">
+<style>
+  :root {
+    --ink: #1a1d2e;
+    --ink-soft: #545a70;
+    --paper: #f1f4f9;
+    --card: #ffffff;
+    --green: #2f5d8a;
+    --green-dark: #1f3550;
+    --gold: #f2c230;
+    --line: #d5deea;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--green); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; opacity: .9; }
+
+  .hero {
+    position: relative; color: #fff; overflow: hidden;
+    background: linear-gradient(160deg, #101d2e 0%, #1f3550 55%, #3b5f8a 100%);
+    padding: 120px 0 64px;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.04; margin: 0 0 14px; letter-spacing: -.01em; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40ch; margin: 0 0 28px; opacity: .92; }
+  .hero img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.15); cursor: zoom-in; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a2100; text-decoration: none; font-weight: 700; font-size: 1.15rem;
+    padding: 15px 28px; border-radius: 999px; box-shadow: 0 6px 0 #b98f14, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98f14, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .btn.alt { background: #fff; color: #1f3550; box-shadow: 0 6px 0 #a9b9cf, 0 10px 24px rgba(0,0,0,.35); }
+  .btn.alt:active { box-shadow: 0 2px 0 #a9b9cf, 0 4px 10px rgba(0,0,0,.3); }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 62ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--green-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .band { background: #e4eaf3; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shots { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; background: #fff; }
+  .shots figcaption { color: var(--ink-soft); font-size: .92rem; margin-top: 6px; }
+  .shots .stack { display: grid; gap: 16px; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  h3.sub { margin: 26px 0 8px; font-size: 1.15rem; }
+  .note { background: #fff6d6; border: 1px solid #efd88c; border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+  ul.req li { margin-bottom: 6px; }
+  code { background: #e4eaf3; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+
+  .cta { text-align: center; }
+  .cta .downloads { justify-content: center; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+  footer p { margin: 4px 0; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(6,12,22,.93); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Home Inventory <span>Manager</span></h1>
+      <p class="tag">Record everything in your home, with photos, receipts, serial numbers, values, warranties and repairs, so you're ready for an insurance claim, a move or just peace of mind.</p>
+      <div class="downloads">
+        <a class="btn" href="https://github.com/willowbrown/Home-Inventory-Manager/releases/latest/download/Home-Inventory-Manager-win-x64.zip">
+          Download free for Windows <small>Version 1.0 &middot; 45 MB</small>
+        </a>
+        <a class="btn alt" href="https://github.com/willowbrown/Home-Inventory-Manager/releases/latest/download/Home-Inventory-Manager-Mac.zip">
+          Download free for Mac <small>Version 1.0 &middot; 90 MB</small>
+        </a>
+      </div>
+    </div>
+    <img class="zoom" src="../him-main.jpg" alt="Home Inventory Manager on Windows: the item list filtered by category, with a photo and the details of the selected item">
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Know what you own</h2>
+    <p class="lead">If something is lost, stolen or damaged, you'll have the list, the photos and the receipts ready to go.</p>
+    <div class="features">
+      <div class="feature"><h3>Every item</h3><p>Description, brand, model, serial number, condition, and where and when you bought it.</p></div>
+      <div class="feature"><h3>Photos</h3><p>Add as many photos as you like to each item. They're stored inside your inventory, not scattered in folders.</p></div>
+      <div class="feature"><h3>Values</h3><p>What you paid, what it's worth now and what it would cost to replace, with totals for the whole house.</p></div>
+      <div class="feature"><h3>Warranties and repairs</h3><p>Warranty phone numbers, websites and end dates, plus a history of every repair and what it cost.</p></div>
+      <div class="feature"><h3>Receipts and manuals</h3><p>Attach receipts, manuals and other files to each item.</p></div>
+      <div class="feature"><h3>Your home</h3><p>Address, size, features, mortgage, insurance and home warranty notes, and an appraisal history with a chart.</p></div>
+      <div class="feature"><h3>More than one property</h3><p>Keep a separate inventory for each home, rental or storage unit, and move items between them.</p></div>
+      <div class="feature"><h3>Reports and backups</h3><p>Print an inventory report with photos and totals, and back up everything to one file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">All screenshots use made-up sample data. Click any picture to see it bigger.</p>
+    <div class="shots">
+      <figure>
+        <img class="zoom" src="../him-mac.jpg" alt="The Mac version: the item list with a photo of an electric guitar and its details">
+        <figcaption>The Mac version's inventory screen.</figcaption>
+      </figure>
+      <div class="stack">
+        <figure>
+          <img class="zoom" src="../him-report.jpg" alt="An inventory report grouped by category, with a photo, values and warranty end date for each item and totals for the house">
+          <figcaption>An inventory report, ready to print or save.</figcaption>
+        </figure>
+        <figure>
+          <img class="zoom" src="../him-appraisals.jpg" alt="The Appraisals tab with three appraisals and a bar chart of the home's value">
+          <figcaption>Appraisal history for the home (Windows).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <h3 class="sub">On Windows</h3>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Unzip <strong>Home-Inventory-Manager-win-x64.zip</strong> to any folder you like.</li>
+        <li>Open <strong>Home Inventory Manager.exe</strong>.</li>
+      </ol>
+      <div class="note">Keep <code>Home Inventory Manager.exe</code> and <code>SQLite.Interop.dll</code> together in the same folder. The app needs that file to open your inventory.</div>
+      <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for programs from independent developers.</div>
+
+      <h3 class="sub">On a Mac</h3>
+      <ol class="steps">
+        <li>Click <strong>Download free for Mac</strong> above, then double-click <strong>Home-Inventory-Manager-Mac.zip</strong> to unzip it.</li>
+        <li>Open <strong>Terminal</strong> (Applications &rarr; Utilities). Type <code>bash</code> and a space, drag <strong>install-on-mac.sh</strong> from the unzipped folder into the window, and press Return.</li>
+        <li>It installs <strong>Home Inventory Manager</strong> in Applications and opens it.</li>
+      </ol>
+      <div class="note">The Mac version is new. If something doesn't work, please <a href="https://github.com/willowbrown/Home-Inventory-Manager/issues">report it on GitHub</a>.</div>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11 (64-bit), or</li>
+        <li>A Mac with macOS 12 or later (Apple Silicon or Intel)</li>
+        <li>About 150 MB of free disk space, plus room for your photos</li>
+      </ul>
+
+      <h3 class="sub">Where your inventory is kept</h3>
+      <p>Everything, including photos and attached files, is in one file on your own computer. No account, no cloud, nothing uploaded.</p>
+      <ul class="req">
+        <li>Windows: <code>%LOCALAPPDATA%\HomeInventoryManager</code></li>
+        <li>Mac: <code>~/Library/Application Support/HomeInventoryManager</code></li>
+      </ul>
+      <p>Updating the app never touches it. Use <strong>Database &rarr; Back Up Now...</strong> (bottom left) to save a copy somewhere safe, such as a USB drive.</p>
+
+      <h3 class="sub">Moving between Windows and Mac</h3>
+      <p>Make a backup on one computer, copy the file to the other, and use <strong>Database &rarr; Restore from Backup...</strong> there. It works in either direction.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta band">
+  <div class="wrap">
+    <h2>Start your inventory</h2>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/Home-Inventory-Manager/releases/latest/download/Home-Inventory-Manager-win-x64.zip">
+        Download for Windows <small>free</small>
+      </a>
+      <a class="btn alt" href="https://github.com/willowbrown/Home-Inventory-Manager/releases/latest/download/Home-Inventory-Manager-Mac.zip">
+        Download for Mac <small>free</small>
+      </a>
+    </div>
+    <p><a href="https://github.com/willowbrown/Home-Inventory-Manager">Source code on GitHub</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Home Inventory Manager 1.0 for Windows and Mac</p>
+    <p><a href="../">More from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  const box = document.getElementById('lightbox');
+  document.querySelectorAll('img.zoom').forEach(img => img.addEventListener('click', () => {
+    box.querySelector('img').src = img.src;
+    box.querySelector('img').alt = img.alt;
+    box.classList.add('open');
+  }));
+  box.addEventListener('click', () => box.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
