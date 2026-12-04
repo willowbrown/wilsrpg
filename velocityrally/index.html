@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velocity Rally 3D – a 3D arcade racer | WilBrown Creative</title>
-<meta name="description" content="Velocity Rally 3D is a free 3D arcade racer for Windows: 6 courses, 5 AI rivals, rolling hazards, and controller support.">
+<meta name="description" content="Velocity Rally 3D is a free 3D arcade racer for Windows and Mac: 6 courses, 5 AI rivals, rolling hazards, and controller support.">
 <meta property="og:title" content="Velocity Rally 3D">
-<meta property="og:description" content="Free for Windows: race 5 rivals across 6 courses, from Green Valley to Neon City.">
+<meta property="og:description" content="Free for Windows and Mac: race 5 rivals across 6 courses, from Green Valley to Neon City.">
 <meta property="og:image" content="https://wilbrown.net/vr-neon-city.jpg">
 <link rel="icon" href="../vr-cover.jpg">
 <style>
@@ -55,6 +55,10 @@
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b8901a, 0 4px 10px rgba(0,0,0,.3); }
   .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn.mac { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; font-size: 1rem; padding: 12px 20px; border: 1px solid rgba(255,255,255,.35); }
+  .btn.mac:hover { background: rgba(255,255,255,.24); }
+  h3.sub { margin: 26px 0 8px; font-size: 1.15rem; }
   .alt { display: block; margin-top: 16px; font-size: .95rem; color: #dcdcf0; }
 
   section { padding: 72px 0; }
@@ -106,10 +110,13 @@
   <div class="wrap">
     <h1>Velocity Rally <span>3D</span></h1>
     <p class="tag">Race five rivals over three laps, on six courses from sunny hills to a glowing neon city.</p>
-    <a class="btn" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-Windows.zip">
-      Download free for Windows <small>30 MB</small>
-    </a>
-    <span class="alt">No installer: unzip it and run VelocityRally.exe.</span>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-Windows.zip">
+        Download free for Windows <small>30 MB</small>
+      </a>
+      <a class="btn mac" href="#mac">Mac version &darr;</a>
+    </div>
+    <span class="alt">No installer: unzip it and run VelocityRally.exe. On a Mac, see the Mac steps below.</span>
   </div>
 </div>
 
@@ -123,7 +130,7 @@
       <div class="feature"><h3>Beat your best</h3><p>Your best time on every course is saved, so there's always a lap to beat.</p></div>
       <div class="feature"><h3>Two cameras</h3><p>Race from behind the car or from the hood, and switch any time.</p></div>
       <div class="feature"><h3>Controller ready</h3><p>Plug in an Xbox or PlayStation controller any time, with analog triggers for the gas and brake.</p></div>
-      <div class="feature"><h3>Small and quick</h3><p>A 30 MB download with nothing to install. Unzip and race.</p></div>
+      <div class="feature"><h3>Small and quick</h3><p>A 30 MB download with nothing to install, for Windows or Mac. Unpack and race.</p></div>
     </div>
   </div>
 </section>
@@ -147,17 +154,28 @@
   <div class="wrap two">
     <div>
       <h2>How to play</h2>
+      <h3 class="sub">Windows</h3>
       <ol class="steps">
         <li>Click <strong>Download free for Windows</strong> above.</li>
         <li>Unzip the whole folder somewhere like your <strong>Desktop</strong> or <strong>Documents</strong>. Your best times are saved in it.</li>
         <li>Double-click <strong>VelocityRally.exe</strong>.</li>
       </ol>
       <div class="note"><strong>Seeing "Windows protected your PC"?</strong> That appears for games from independent developers. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</div>
+
+      <h3 class="sub" id="mac">Mac</h3>
+      <ol class="steps">
+        <li>Download the right one for your Mac (Apple menu &rsaquo; <strong>About This Mac</strong> tells you which):<br>
+          <a href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-macOS-AppleSilicon.tar.gz">Apple Silicon (M1, M2, M3, M4…)</a> &middot; 29 MB<br>
+          <a href="https://github.com/willowbrown/velocityrally/releases/latest/download/VelocityRally-macOS-Intel.tar.gz">Intel</a> &middot; 31 MB</li>
+        <li>Double-click the download to unpack <strong>Velocity Rally</strong>, and drag it into your <strong>Applications</strong> folder.</li>
+        <li>The first time, <strong>right-click</strong> Velocity Rally and choose <strong>Open</strong>, then <strong>Open</strong> again.</li>
+      </ol>
+      <div class="note"><strong>Mac says it can't be opened?</strong> Go to <strong>System Settings &rsaquo; Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to Velocity Rally. If it says the app is <strong>damaged</strong>, open Terminal and run <code>xattr -cr "/Applications/Velocity Rally.app"</code>, then try again.</div>
     </div>
     <div>
       <h2>What you need</h2>
       <ul class="req">
-        <li>Windows 10 or 11 (64-bit)</li>
+        <li>Windows 10 or 11 (64-bit), or macOS 12 or newer</li>
         <li>About 100 MB of free disk space</li>
         <li>Keyboard, or an Xbox / PlayStation controller</li>
       </ul>
@@ -177,7 +195,7 @@
       <tr><td>Change camera</td><td>C</td><td>Y</td><td>Triangle</td></tr>
       <tr><td>Reset car</td><td>R</td><td>Back</td><td>Share</td></tr>
       <tr><td>Pause</td><td>P / Esc</td><td>Start</td><td>Options</td></tr>
-      <tr><td>Full screen</td><td>F11 or Alt+Enter</td><td colspan="2">Y / Triangle on the main menu</td></tr>
+      <tr><td>Full screen</td><td>F11 or Alt+Enter (Mac: Ctrl+Cmd+F)</td><td colspan="2">Y / Triangle on the main menu</td></tr>
     </table>
   </div>
 </section>
