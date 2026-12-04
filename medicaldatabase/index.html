@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Medical Database – your family's health records | WilBrown Creative</title>
-<meta name="description" content="My Medical Database is a free Windows app for your family's medical records: medications, readings, allergies, conditions, doctors, insurance and documents, encrypted and kept on your own PC.">
+<meta name="description" content="My Medical Database is a free Windows and Mac app for your family's medical records: medications, readings, allergies, conditions, doctors, insurance and documents, encrypted and kept on your own computer.">
 <meta property="og:title" content="My Medical Database">
-<meta property="og:description" content="Your family's medical records, encrypted on your own PC. Free for Windows.">
+<meta property="og:description" content="Your family's medical records, encrypted on your own computer. Free for Windows and Mac.">
 <meta property="og:image" content="https://wilbrown.net/mmd-cover.jpg">
 <link rel="icon" href="../mmd-cover.jpg">
 <style>
@@ -57,6 +57,8 @@
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98f14, 0 4px 10px rgba(0,0,0,.3); }
   .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .btn.alt { background: #fff; color: #0f4f4b; box-shadow: 0 6px 0 #9fbfbc, 0 10px 24px rgba(0,0,0,.35); }
+  .btn.alt:active { box-shadow: 0 2px 0 #9fbfbc, 0 4px 10px rgba(0,0,0,.3); }
 
   section { padding: 72px 0; }
   section h2 { font-size: 2rem; margin: 0 0 8px; }
@@ -106,10 +108,13 @@
   <div class="wrap">
     <div>
       <h1>My Medical <span>Database</span></h1>
-      <p class="tag">Keep your family's medications, readings, doctors, insurance and medical documents in one place, encrypted and stored only on your own PC.</p>
+      <p class="tag">Keep your family's medications, readings, doctors, insurance and medical documents in one place, encrypted and stored only on your own computer.</p>
       <div class="downloads">
         <a class="btn" href="https://github.com/willowbrown/My-Medical-Database/releases/latest/download/My-Medical-Database-win-x64.zip">
           Download free for Windows <small>Version 1.1 &middot; 45 MB</small>
+        </a>
+        <a class="btn alt" href="https://github.com/willowbrown/My-Medical-Database/releases/latest/download/My-Medical-Database-Mac.zip">
+          Download free for Mac <small>Version 1.1 &middot; 91 MB</small>
         </a>
       </div>
     </div>
@@ -129,7 +134,7 @@
       <div class="feature"><h3>Insurance</h3><p>Medical, dental, vision, prescription, Medicare and more, with start and end dates.</p></div>
       <div class="feature"><h3>Documents and images</h3><p>Store scans, test results and other files right inside your records.</p></div>
       <div class="feature"><h3>Notes and family history</h3><p>Write down questions for your next appointment, and keep a family medical history.</p></div>
-      <div class="feature"><h3>Private and encrypted</h3><p>Everything is encrypted (AES-256) and stays on your PC. No account, no cloud, nothing uploaded.</p></div>
+      <div class="feature"><h3>Private and encrypted</h3><p>Everything is encrypted (AES-256) and stays on your computer. No account, no cloud, nothing uploaded.</p></div>
     </div>
   </div>
 </section>
@@ -161,6 +166,7 @@
   <div class="wrap two">
     <div>
       <h2>How to install</h2>
+      <h3 class="sub">On Windows</h3>
       <ol class="steps">
         <li>Click <strong>Download free for Windows</strong> above.</li>
         <li>Unzip <strong>My-Medical-Database-win-x64.zip</strong> to any folder you like.</li>
@@ -168,22 +174,33 @@
       </ol>
       <div class="note">Keep <code>My Medical Database.exe</code> and <code>e_sqlite3.dll</code> together in the same folder. <code>e_sqlite3.dll</code> is the encryption engine.</div>
       <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for programs from independent developers.</div>
+
+      <h3 class="sub">On a Mac</h3>
+      <ol class="steps">
+        <li>Click <strong>Download free for Mac</strong> above, then double-click <strong>My-Medical-Database-Mac.zip</strong> to unzip it.</li>
+        <li>Open <strong>Terminal</strong> (Applications &rarr; Utilities). Type <code>bash</code> and a space, drag <strong>install-on-mac.sh</strong> from the unzipped folder into the window, and press Return.</li>
+        <li>It installs <strong>My Medical Database</strong> in Applications and opens it.</li>
+      </ol>
+      <div class="note">The Mac version is new. If something doesn't work, please <a href="https://github.com/willowbrown/My-Medical-Database/issues">report it on GitHub</a>.</div>
     </div>
     <div>
       <h2>What you need</h2>
       <ul class="req">
-        <li>Windows 10 or 11 (64-bit)</li>
+        <li>Windows 10 or 11 (64-bit), or</li>
+        <li>A Mac with macOS 12 or later (Apple Silicon or Intel)</li>
         <li>About 150 MB of free disk space, plus room for your documents</li>
       </ul>
 
       <h3 class="sub">Back up your key</h3>
-      <p>Your records are encrypted with a key that only your Windows account can unlock. When the app offers to make a password-protected backup key, say yes, or use <strong>Profile &rarr; Export Backup Key...</strong> later. You'll need it to open your records on a new PC.</p>
+      <p>Your records are encrypted with a key that only your account can unlock (Windows protects it, or your Mac's Keychain). When the app offers to make a password-protected backup key, say yes. You can also make one later: <strong>Profile &rarr; Export Backup Key...</strong> on Windows, or <strong>Back Up Key...</strong> on a Mac. You'll need it to open your records on a new computer.</p>
 
       <h3 class="sub">Where your records are kept</h3>
       <ul class="req">
-        <li><code>C:\Users\Public\Documents\mmd</code></li>
+        <li>Windows: <code>C:\Users\Public\Documents\mmd</code></li>
+        <li>Mac: <code>~/Library/Application Support/MyMedicalDatabase</code></li>
       </ul>
       <p>Back up that folder as well as your key. Updating the app never deletes it.</p>
+      <p>Records can move between Windows and Mac: copy the files (all except <code>database.key</code>) to the other computer's folder, start the app, and choose your backup key when it asks.</p>
     </div>
   </div>
 </section>
@@ -195,6 +212,9 @@
       <a class="btn" href="https://github.com/willowbrown/My-Medical-Database/releases/latest/download/My-Medical-Database-win-x64.zip">
         Download for Windows <small>free</small>
       </a>
+      <a class="btn alt" href="https://github.com/willowbrown/My-Medical-Database/releases/latest/download/My-Medical-Database-Mac.zip">
+        Download for Mac <small>free</small>
+      </a>
     </div>
     <p><a href="https://github.com/willowbrown/My-Medical-Database">Source code on GitHub</a></p>
   </div>
@@ -202,7 +222,7 @@
 
 <footer>
   <div class="wrap">
-    <p>My Medical Database 1.1 for Windows</p>
+    <p>My Medical Database 1.1 for Windows and Mac</p>
     <p><a href="../">More from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</p>
     <p>For personal record-keeping only. This app doesn't give medical advice; always follow your healthcare provider's guidance.</p>
   </div>
