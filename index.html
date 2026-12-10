@@ -66,6 +66,19 @@
     box-shadow: 0 4px 0 #b9851b;
   }
 
+  /* A card with direct download links: the card is a div, and its "See the game" link is stretched over the whole card
+     (links can't be nested), with the download buttons sitting on top of it. */
+  .game.dl { position: relative; }
+  .game.dl:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(43,33,64,.18); }
+  .game.dl .go { text-decoration: none; }
+  .game.dl .go::after { content: ""; position: absolute; inset: 0; }
+  .dls { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+  .dls a {
+    font-size: .85rem; font-weight: 600; text-decoration: none; color: var(--violet-dark);
+    background: #fff; border: 1px solid #cdbfe8; padding: 5px 13px; border-radius: 999px;
+  }
+  .dls a:hover { background: #efe8fa; }
+
   /* Placeholder card until the next game is ready */
   .game.soon { border-style: dashed; box-shadow: none; background: transparent; align-items: center; justify-content: center; text-align: center; min-height: 320px; }
   .game.soon .body { justify-content: center; align-items: center; }
@@ -120,15 +133,20 @@
         </div>
       </a>
 
-      <a class="game" href="frostbiterun/">
+      <div class="game dl">
         <img src="fr-title.png" alt="The Frostbite Run title screen with its level select">
         <div class="body">
           <h2>Frostbite Run</h2>
           <p>A snowy side-scroller: 12 levels, each harder than the last, with icicle pits, falling icicles, exploding snowflakes and a double jump.</p>
           <div class="tags"><span>Platformer</span><span>Side-scroller</span><span>Arcade</span><span>Windows</span><span>Mac</span></div>
-          <span class="go">See the game &rarr;</span>
+          <div class="dls">
+            <a href="https://github.com/willowbrown/FrostbiteRun/releases/latest/download/FrostbiteRun-Setup.exe">Download for Windows</a>
+            <a href="https://github.com/willowbrown/FrostbiteRun/releases/latest/download/FrostbiteRun-macOS-AppleSilicon.dmg">Mac (Apple Silicon)</a>
+            <a href="https://github.com/willowbrown/FrostbiteRun/releases/latest/download/FrostbiteRun-macOS-Intel.dmg">Mac (Intel)</a>
+          </div>
+          <a class="go" href="frostbiterun/">See the game &rarr;</a>
         </div>
-      </a>
+      </div>
 
       <a class="game" href="ogrefalls/">
         <img src="of-cover.jpg" alt="A mage on a cobbled street in Millbrook in Ogre Falls">
