@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frostbite Run – a snowy side-scroller | WilBrown Creative</title>
+<meta name="description" content="Frostbite Run is a free snowy side-scroller for Windows: 12 levels, each harder than the last, with icicle pits, falling icicles, exploding snowflakes and a double jump.">
+<meta property="og:title" content="Frostbite Run">
+<meta property="og:description" content="Twelve frozen levels, each harder than the last. Free for Windows.">
+<meta property="og:image" content="https://wilbrown.net/fr-summit.png">
+<link rel="icon" href="../fr-icon.png">
+<style>
+  :root {
+    --ink: #10223d;
+    --ink-soft: #4a6080;
+    --paper: #eef5fc;
+    --card: #ffffff;
+    --ice: #7cc4ea;
+    --ice-dark: #1d5f8f;
+    --gold: #ffd25a;
+    --line: #cfe0f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--ice-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; opacity: .9; }
+
+  .hero {
+    position: relative; min-height: 88vh; display: flex; align-items: flex-end; color: #fff;
+    background: #0a1630 url("../fr-summit.png") center / cover no-repeat;
+    image-rendering: auto;
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,28,.7) 0%, rgba(5,10,28,.1) 35%, rgba(5,10,28,.92) 100%); }
+  .hero .wrap { position: relative; z-index: 1; padding-bottom: 64px; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: 1; margin: 0 0 12px; letter-spacing: .04em; color: #dff3ff; text-shadow: 0 3px 18px rgba(0,0,0,.6); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.4vw, 1.45rem); max-width: 40ch; margin: 0 0 28px; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+  .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a2000; text-decoration: none; font-weight: 700; font-size: 1.2rem;
+    padding: 16px 30px; border-radius: 999px; box-shadow: 0 6px 0 #b98b1c, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98b1c, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+  .btn.alt { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; font-size: 1rem; padding: 12px 20px; border: 1px solid rgba(255,255,255,.35); }
+  .btn.alt:hover { background: rgba(255,255,255,.24); }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 60ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--ice-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .shots img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; }
+  .shots img.wide { grid-column: span 2; }
+  @media (max-width: 680px) { .shots { grid-template-columns: 1fr; } .shots img.wide { grid-column: auto; } }
+
+  .band { background: #e0edf8; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .level { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .level b { display: block; }
+  .level span { color: var(--ink-soft); font-size: .92rem; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  h3.sub { margin: 26px 0 8px; font-size: 1.15rem; }
+  .note { background: #fff4dc; border: 1px solid #f0d598; border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+
+  table.keys { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  table.keys th, table.keys td { text-align: left; padding: 9px 16px; border-bottom: 1px solid var(--line); }
+  table.keys th { background: #d7e9f8; color: var(--ice-dark); font-weight: 600; }
+  table.keys tr:last-child td { border-bottom: 0; }
+  table.keys td:first-child { font-weight: 600; }
+
+  .cta { text-align: center; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(4,8,20,.93); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>FROSTBITE RUN</h1>
+    <p class="tag">Run, jump and double-jump across twelve frozen levels. Don't land on an icicle, and watch the sky.</p>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/FrostbiteRun/releases/latest/download/FrostbiteRun-win-x64.zip">
+        Download free for Windows <small>36 MB</small>
+      </a>
+      <a class="btn alt" href="https://github.com/willowbrown/FrostbiteRun">Source code</a>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Keep moving</h2>
+    <p class="lead">A snowy side-scroller where the cold is out to get you. Twelve levels in four themes, each harder than the last.</p>
+    <div class="features">
+      <div class="feature"><h3>12 levels</h3><p>From a quiet forest trail to the Frozen Summit, in four themes: forest, crystal cavern, blizzard and aurora. Gaps widen, platforms shrink and the hazards multiply.</p></div>
+      <div class="feature"><h3>Icicles everywhere</h3><p>Spikes on the ground only kill if you land on the tip, so you can run straight through them. Fall into a gap and the pit is lined with icicles.</p></div>
+      <div class="feature"><h3>Falling icicles</h3><p>Ceiling icicles shake, then drop. Keep an eye on the ceiling and don't be underneath when they let go.</p></div>
+      <div class="feature"><h3>Exploding snowflakes</h3><p>Glowing snowflakes drift down, and some of them blow up on contact. Dodge them, jump over them, or just keep running.</p></div>
+      <div class="feature"><h3>Double jump</h3><p>Press jump again in mid-air to reach the high ledges and clear the wide gaps. You will need it from the middle of the game on.</p></div>
+      <div class="feature"><h3>A game that fights back</h3><p>An adaptive AI watches how well you play and aims snowflakes and icicles at where you're heading. Do well and it gets meaner. Press H to switch it off.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">Click any picture to see it bigger.</p>
+    <div class="shots">
+      <img class="wide" src="../fr-title.png" alt="The Frostbite Run title screen with the level select">
+      <img src="../fr-blizzard.png" alt="Level 7, Blizzard Ridge, with a pit of icicles ahead">
+      <img src="../fr-cavern.png" alt="Level 4, the Crystal Cavern, with stalactites overhead">
+      <img class="wide" src="../fr-summit.png" alt="Level 12, the Frozen Summit, under the aurora">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Four worlds</h2>
+    <p class="lead">Three levels in each, and every one is checked by a bot to make sure it can be beaten.</p>
+    <div class="levels">
+      <div class="level"><b style="color:#2f6fb3">1&ndash;3 Frozen Forest</b><span>Snowy pines under a night sky.</span></div>
+      <div class="level"><b style="color:#18808f">4&ndash;6 Crystal Cavern</b><span>Dark caves full of stalactites.</span></div>
+      <div class="level"><b style="color:#6b7a99">7&ndash;9 Blizzard Ridge</b><span>Howling wind and thick snow.</span></div>
+      <div class="level"><b style="color:#7a4fc4">10&ndash;12 Aurora Peak</b><span>The summit, under the northern lights.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="band">
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <h3 class="sub">Windows</h3>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Unzip the download anywhere you like.</li>
+        <li>Open the <strong>FrostbiteRun</strong> folder and run <strong>FrostbiteRun.exe</strong>.</li>
+      </ol>
+      <div class="note"><strong>"Windows protected your PC"?</strong> Click <strong>More info</strong>, then <strong>Run anyway</strong>. It appears for games from independent developers.</div>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11 (64-bit)</li>
+        <li>About 100 MB of free disk space</li>
+        <li>Keyboard, or a controller (Xbox-style pads work, and you can set the buttons up in the game)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Controls</h2>
+    <p class="lead">Keyboard or controller. Press F1 (or Back on a pad) in the game to set up your controller.</p>
+    <table class="keys">
+      <tr><th>Action</th><th>Keyboard</th></tr>
+      <tr><td>Move</td><td>Arrow keys or A / D</td></tr>
+      <tr><td>Jump</td><td>Space, W or Up (press again in mid-air to double jump)</td></tr>
+      <tr><td>Restart the level</td><td>R</td></tr>
+      <tr><td>Back to the level select</td><td>Esc</td></tr>
+      <tr><td>Choose a level</td><td>1&ndash;9, 0, &minus;, = or PageUp / PageDown</td></tr>
+      <tr><td>Sound on / off</td><td>M</td></tr>
+      <tr><td>Adaptive AI on / off</td><td>H</td></tr>
+      <tr><td>Controller setup</td><td>F1</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="cta band">
+  <div class="wrap">
+    <h2>Think you can reach the summit?</h2>
+    <a class="btn" href="https://github.com/willowbrown/FrostbiteRun/releases/latest/download/FrostbiteRun-win-x64.zip">
+      Download Frostbite Run <small>free</small>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  const box = document.getElementById('lightbox');
+  document.querySelectorAll('.shots img').forEach(img => img.addEventListener('click', () => {
+    box.querySelector('img').src = img.src;
+    box.querySelector('img').alt = img.alt;
+    box.classList.add('open');
+  }));
+  box.addEventListener('click', () => box.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('open'); });
+</script>
+</body>
+</html>
