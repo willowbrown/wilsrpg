@@ -356,6 +356,9 @@ document.addEventListener("visibilitychange", () => {
 });
 
 S = { level: 1, score: 0, streak: 0, lives: START_LIVES, hints: 2, timeLeft: 1, timeMax: 1, running: false, pairs: [], matched: 0 };
+// cache the game so it also works with no internet after the first visit
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
 updateHud();
 showModal(`<h2>🔤 Diana's Word Game</h2>
   <ul>
