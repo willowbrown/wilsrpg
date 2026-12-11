@@ -1,0 +1,12 @@
+{
+  "name": "Diana's Word Game",
+  "short_name": "Word Game",
+  "description": "Match each word to its definition before the clock runs out.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14161f",
+  "theme_color": "#14161f",
+  "icons": [ { "src": "icon-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" } ]
+}

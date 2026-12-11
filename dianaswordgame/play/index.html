@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161f">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Play Diana's Word Game | WilBrown Creative</title>
+<meta name="description" content="Play Diana's Word Game in your browser: match each word to its definition before the clock runs out. Works on phones and tablets.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-256.png">
+<link rel="apple-touch-icon" href="icon-256.png">
+<style>
+  :root { --bg:#14161f; --card:#1f2333; --card2:#2a2f45; --text:#eef0f8; --muted:#9aa0b8;
+          --accent:#7c9cff; --good:#3ecf8e; --bad:#ff5d6c; --gold:#ffc857; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,Roboto,sans-serif;
+         touch-action:manipulation; -webkit-user-select:none; user-select:none; overflow:hidden; }
+  #app { height:100dvh; max-width:1100px; margin:0 auto; display:flex; flex-direction:column;
+         padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+  .titlebar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  h1 { margin:0; font-size:1.35rem; }
+  .titlebar a { color:var(--muted); font-size:.85rem; text-decoration:none; padding:6px 4px; }
+  .hud { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:8px 0; }
+  .stat { background:var(--card); border-radius:10px; padding:6px 12px; min-width:0; }
+  .stat small { display:block; color:var(--muted); font-size:.68rem; letter-spacing:1px; text-transform:uppercase; }
+  .stat b { font-size:1.35rem; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+  #lives { color:var(--bad); letter-spacing:2px; }
+  #flame { color:var(--bad); display:none; }
+  .bar { height:10px; background:var(--card); border-radius:99px; overflow:hidden; margin-bottom:10px; flex:none; }
+  #timer { height:100%; width:100%; background:var(--accent); transition:background .3s; }
+  .board { flex:1; min-height:0; display:grid; grid-template-columns:2fr 3fr; gap:12px; }
+  .col { display:grid; grid-auto-rows:minmax(44px,1fr); gap:8px; overflow-y:auto; min-height:0; padding:2px; }
+  .tile { background:var(--card); color:var(--text); border:2px solid transparent; border-radius:10px; padding:8px 14px;
+          text-align:left; font:inherit; font-size:clamp(.9rem,1.9vmin,1.1rem); line-height:1.25; cursor:pointer; }
+  .tile.word { font-weight:700; font-size:clamp(1rem,2.3vmin,1.3rem); }
+  .tile.sel { border-color:var(--accent); background:var(--card2); }
+  .tile.done { background:#173a2b; border-color:var(--good); color:#a8f0cf; cursor:default; }
+  .tile.wrong { background:#3d1d25; border-color:var(--bad); animation:shake .35s; }
+  .tile.hint { border-color:var(--gold); box-shadow:0 0 12px var(--gold); }
+  @keyframes shake { 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .footer { display:flex; align-items:center; gap:14px; padding-top:10px; flex:none; }
+  .btn { background:var(--accent); color:#10131f; border:0; border-radius:10px; padding:12px 22px; font:inherit; font-weight:700; font-size:1.05rem; cursor:pointer; }
+  .btn.alt { background:var(--card2); color:var(--text); }
+  .btn:disabled { opacity:.4; }
+  #msg { color:var(--muted); flex:1; font-size:.95rem; }
+  .overlay { position:fixed; inset:0; background:rgba(10,12,20,.9); display:flex; align-items:center; justify-content:center; padding:20px; z-index:10; }
+  .overlay.hidden { display:none; }
+  .modal { background:var(--card); border-radius:16px; padding:26px 28px; max-width:480px; width:100%; text-align:center; }
+  .modal h2 { margin:0 0 10px; }
+  .modal p { color:var(--muted); line-height:1.5; margin:8px 0; }
+  .modal ul { text-align:left; color:var(--muted); line-height:1.65; padding-left:22px; margin:12px 0 18px; }
+  .modal .btn { width:100%; margin-top:10px; }
+  @media (max-width:640px) { .hud { grid-template-columns:repeat(3,1fr); } .stat b { font-size:1.1rem; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="titlebar"><h1>Diana's Word Game</h1><a href="../">&larr; About the game</a></div>
+  <div class="hud">
+    <div class="stat"><small>Level</small><b id="level">1</b></div>
+    <div class="stat"><small>Score</small><b id="score">0</b></div>
+    <div class="stat"><small>Streak</small><b><span id="flame">🔥</span><span id="streak">0</span></b></div>
+    <div class="stat"><small>Lives</small><b id="lives">♥</b></div>
+    <div class="stat"><small>Best</small><b id="best">0</b></div>
+  </div>
+  <div class="bar"><div id="timer"></div></div>
+  <div class="board">
+    <div class="col" id="words"></div>
+    <div class="col" id="defs"></div>
+  </div>
+  <div class="footer">
+    <button class="btn alt" id="hintBtn">💡 Hint (2)</button>
+    <div id="msg"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script>
+// [word, definition, tier]  tier 1 = everyday, 2 = harder, 3 = tough
+const BANK = [
+  ["Benevolent","Kind and generous in intent",1],
+  ["Candid","Honest and straightforward",1],
+  ["Reluctant","Unwilling; hesitant",1],
+  ["Meticulous","Showing great attention to detail",1],
+  ["Frugal","Careful about spending money",1],
+  ["Ambiguous","Open to more than one meaning",1],
+  ["Resilient","Able to recover quickly from difficulty",1],
+  ["Tedious","Tiresome because of length or dullness",1],
+  ["Eloquent","Fluent and persuasive in speaking",1],
+  ["Obsolete","No longer produced or used",1],
+  ["Vivid","Producing strong, clear images in the mind",1],
+  ["Hostile","Unfriendly; antagonistic",1],
+  ["Pragmatic","Dealing with things sensibly and realistically",1],
+  ["Scarce","In short supply",1],
+  ["Diligent","Showing steady, careful effort",1],
+  ["Brevity","Concise, exact use of words",1],
+  ["Abundant","Existing in large quantities; plentiful",1],
+  ["Arduous","Involving great effort; difficult",1],
+  ["Cautious","Careful to avoid danger or mistakes",1],
+  ["Eccentric","Unconventional and slightly strange",1],
+  ["Fragile","Easily broken or damaged",1],
+  ["Humble","Having a modest view of one\u0027s own importance",1],
+  ["Impartial","Treating all sides equally; unbiased",1],
+  ["Jubilant","Feeling or showing great joy",1],
+  ["Mundane","Lacking excitement; ordinary",1],
+  ["Nostalgia","A wistful longing for the past",1],
+  ["Opulent","Ostentatiously rich and luxurious",1],
+  ["Ambivalent","Having mixed feelings about something",1],
+  ["Serene","Calm, peaceful and untroubled",1],
+  ["Tenacious","Holding firmly to a goal; persistent",1],
+  ["Verbose","Using more words than needed",1],
+  ["Gullible","Easily persuaded to believe things",1],
+  ["Ephemeral","Lasting for a very short time",2],
+  ["Ubiquitous","Present everywhere at once",2],
+  ["Laconic","Using very few words",2],
+  ["Pernicious","Having a harmful effect, often gradually",2],
+  ["Sycophant","A person who flatters to gain advantage",2],
+  ["Equivocate","To use vague language to avoid commitment",2],
+  ["Ostentatious","Designed to impress; showy",2],
+  ["Capricious","Given to sudden, unpredictable changes of mood",2],
+  ["Gregarious","Fond of company; sociable",2],
+  ["Taciturn","Reserved; saying little",2],
+  ["Magnanimous","Generous toward a rival or less powerful person",2],
+  ["Iconoclast","One who attacks cherished beliefs",2],
+  ["Ameliorate","To make something bad better",2],
+  ["Obfuscate","To make unclear or hard to understand",2],
+  ["Austere","Severely plain; without luxury",2],
+  ["Placate","To calm someone\u0027s anger",2],
+  ["Alacrity","Brisk and cheerful readiness",2],
+  ["Burgeon","To grow or flourish rapidly",2],
+  ["Cogent","Clear, logical and convincing",2],
+  ["Deleterious","Causing harm or damage",2],
+  ["Enervate","To drain of energy or vitality",2],
+  ["Fastidious","Very attentive to accuracy and cleanliness",2],
+  ["Mendacious","Not telling the truth; lying",2],
+  ["Hubris","Excessive pride or self-confidence",2],
+  ["Impetuous","Acting quickly without thought",2],
+  ["Juxtapose","To place side by side for contrast",2],
+  ["Gaunt","Lean and haggard, as from hunger",2],
+  ["Mitigate","To make less severe or serious",2],
+  ["Nefarious","Wicked or criminal",2],
+  ["Obstinate","Stubbornly refusing to change one\u0027s opinion",2],
+  ["Prodigal","Spending resources recklessly",2],
+  ["Querulous","Complaining in a whining manner",2],
+  ["Sporadic","Occurring at irregular intervals",2],
+  ["Tenuous","Very weak or slight",2],
+  ["Venerate","To regard with great respect",2],
+  ["Zealous","Full of fervent devotion to a cause",2],
+  ["Perfunctory","Done with minimal effort, as a duty",3],
+  ["Recalcitrant","Stubbornly resisting authority",3],
+  ["Sanguine","Optimistic, especially in a bad situation",3],
+  ["Pusillanimous","Lacking courage; timid",3],
+  ["Sesquipedalian","Given to using long words",3],
+  ["Mellifluous","Sweet-sounding; smooth and musical",3],
+  ["Obsequious","Excessively eager to obey or please",3],
+  ["Truculent","Eager to fight; aggressively defiant",3],
+  ["Inchoate","Just begun; not fully formed",3],
+  ["Recondite","Little known; obscure and profound",3],
+  ["Quixotic","Idealistic in an impractical way",3],
+  ["Perspicacious","Having keen insight; mentally sharp",3],
+  ["Loquacious","Tending to talk a great deal",3],
+  ["Anachronism","Something out of its proper time period",3],
+  ["Ineffable","Too great to be expressed in words",3],
+  ["Pellucid","Translucently clear; easily understood",3],
+  ["Apocryphal","Of doubtful authenticity",3],
+  ["Panacea","A solution for all problems",3],
+  ["Cacophony","A harsh mix of discordant sounds",3],
+  ["Ersatz","An inferior imitation or substitute",3],
+  ["Sedulous","Persevering and diligent",3],
+  ["Lugubrious","Looking or sounding sad and gloomy",3],
+  ["Abstruse","Difficult to understand; obscure",3],
+  ["Acrimonious","Bitter and angry in tone or manner",3],
+  ["Palliate","To ease a problem without curing it",3],
+  ["Callow","Inexperienced and immature",3],
+  ["Defenestrate","To throw someone out of a window",3],
+  ["Effervescent","Vivacious and bubbling with enthusiasm",3],
+  ["Febrile","Having or showing a feverish excitement",3],
+  ["Grandiloquent","Pompous or extravagant in language",3],
+  ["Hegemony","Dominance of one group over others",3],
+  ["Insouciant","Showing a casual lack of concern",3],
+  ["Lachrymose","Tearful or given to weeping",3],
+  ["Maudlin","Self-pityingly or tearfully sentimental",3],
+  ["Nugatory","Of no value or importance",3],
+  ["Oblique","Neither straightforward nor direct",3],
+  ["Parsimonious","Unwilling to spend; extremely stingy",3],
+  ["Quiescent","In a state of inactivity or dormancy",3],
+  ["Rapacious","Aggressively greedy or grasping",3],
+  ["Salubrious","Health-giving; pleasant and wholesome",3],
+  ["Tendentious","Promoting a particular, often biased, cause",3],
+  ["Umbrage","Offense or annoyance at a perceived slight",3],
+  ["Vicissitude","A change of circumstances, often unwelcome",3],
+  ["Winsome","Attractive in a sweet, endearing way",3],
+  ["Xenophobia","Dislike of or prejudice against foreigners",3],
+  ["Zeitgeist","The defining spirit of a particular era",3]
+];
+
+const START_LIVES = 5;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let best = +localStorage.getItem("dianaswordgame-best") || 0;
+let S;
+
+function newGame() {
+  S = { level: 1, score: 0, streak: 0, lives: START_LIVES, hints: 2, used: new Set(), sel: null, matched: 0,
+        pairs: [], timeLeft: 0, timeMax: 0, timerId: null, locked: false, running: false };
+  startLevel();
+}
+
+function config(level) {
+  const pairs = Math.min(4 + level, 9);
+  const decoys = level >= 3 ? Math.min(level - 2, 4) : 0;
+  const time = Math.max(25, 20 + pairs * 8 - level * 3);
+  const w = level <= 2 ? [.7, .3, 0] : level <= 4 ? [.3, .5, .2] : level <= 6 ? [.1, .4, .5] : [0, .25, .75];
+  return { pairs, decoys, time, w };
+}
+
+function pickWords(count, w) {
+  const pool = t => shuffle(BANK.filter(e => e[2] === t && !S.used.has(e[0])));
+  let pools = [pool(1), pool(2), pool(3)];
+  const picks = [];
+  for (let i = 0; i < count; i++) {
+    const r = Math.random();
+    let t = r < w[0] ? 0 : r < w[0] + w[1] ? 1 : 2;
+    for (let k = 0; k < 3 && !pools[t].length; k++) t = (t + 1) % 3;
+    if (!pools[t].length) {            // bank exhausted: recycle everything not already picked
+      S.used.clear(); picks.forEach(p => S.used.add(p[0]));
+      pools = [pool(1), pool(2), pool(3)]; i--; continue;
+    }
+    picks.push(pools[t].pop());
+  }
+  picks.forEach(p => S.used.add(p[0]));
+  return picks;
+}
+
+function startLevel() {
+  const cfg = config(S.level);
+  const picks = pickWords(cfg.pairs + cfg.decoys, cfg.w);
+  S.pairs = picks.slice(0, cfg.pairs);
+  const decoys = picks.slice(cfg.pairs);
+  S.matched = 0; S.sel = null; S.locked = false;
+  S.timeMax = S.timeLeft = cfg.time;
+  $("words").replaceChildren(...shuffle(S.pairs).map(p => tile(p[0], "word", "w", p[0])));
+  $("defs").replaceChildren(...shuffle(S.pairs.concat(decoys)).map(p => tile(p[1], "def", "d", p[0])));
+  $("msg").textContent = decoys.length
+    ? `Watch out: ${decoys.length} definition${decoys.length > 1 ? "s" : ""} match nothing!`
+    : "Match each word to its meaning.";
+  updateHud();
+  resume();
+}
+
+function tile(text, kind, side, key) {
+  const b = document.createElement("button");
+  b.className = "tile " + kind; b.textContent = text;
+  b.dataset.side = side; b.dataset.key = key;
+  b.addEventListener("click", () => pick(b));
+  return b;
+}
+
+function pick(b) {
+  if (S.locked || !S.running || b.classList.contains("done")) return;
+  document.querySelectorAll(".hint").forEach(e => e.classList.remove("hint"));
+  const prev = S.sel;
+  if (!prev) { S.sel = b; b.classList.add("sel"); return; }
+  if (prev === b) { b.classList.remove("sel"); S.sel = null; return; }
+  if (prev.dataset.side === b.dataset.side) { prev.classList.remove("sel"); S.sel = b; b.classList.add("sel"); return; }
+  S.sel = null;
+  if (prev.dataset.key === b.dataset.key) {
+    [prev, b].forEach(e => { e.classList.remove("sel"); e.classList.add("done"); });
+    S.streak++; S.matched++;
+    S.score += 100 * Math.min(S.streak, 5) + Math.ceil(S.timeLeft);
+    updateHud();
+    if (S.matched === S.pairs.length) levelDone();
+  } else {
+    S.locked = true; S.streak = 0; S.lives--;
+    [prev, b].forEach(e => e.classList.add("wrong"));
+    updateHud();
+    setTimeout(() => {
+      [prev, b].forEach(e => e.classList.remove("wrong", "sel"));
+      S.locked = false;
+      if (S.lives <= 0) gameOver("Out of lives!");
+    }, 450);
+  }
+}
+
+function resume() {
+  clearInterval(S.timerId); S.running = true;
+  S.timerId = setInterval(() => {
+    S.timeLeft -= 0.1; drawTimer();
+    if (S.timeLeft <= 0) gameOver("Time's up!");
+  }, 100);
+}
+function pause() { clearInterval(S.timerId); S.running = false; }
+function drawTimer() {
+  const f = Math.max(0, S.timeLeft / S.timeMax), bar = $("timer");
+  bar.style.width = (f * 100) + "%";
+  bar.style.background = f > .5 ? "var(--accent)" : f > .25 ? "var(--gold)" : "var(--bad)";
+}
+
+function updateHud() {
+  $("level").textContent = S.level;
+  $("score").textContent = S.score.toLocaleString();
+  $("streak").textContent = S.streak;
+  $("flame").style.display = S.streak > 0 ? "inline" : "none";
+  $("lives").textContent = S.lives > 0 ? Array(S.lives).fill("♥").join(" ") : "—";
+  $("best").textContent = best.toLocaleString();
+  $("hintBtn").textContent = `💡 Hint (${S.hints})`;
+  $("hintBtn").disabled = S.hints <= 0;
+  drawTimer();
+}
+
+$("hintBtn").addEventListener("click", () => {
+  if (S.hints <= 0 || S.locked || !S.running) return;
+  const left = S.pairs.filter(p => ![...document.querySelectorAll(".tile.done")].some(e => e.dataset.key === p[0]));
+  if (!left.length) return;
+  const p = left[Math.floor(Math.random() * left.length)];
+  S.hints--; S.streak = 0; S.timeLeft = Math.max(1, S.timeLeft - 5);
+  document.querySelectorAll(".hint").forEach(e => e.classList.remove("hint"));
+  document.querySelectorAll(".tile").forEach(e => { if (e.dataset.key === p[0] && !e.classList.contains("done")) e.classList.add("hint"); });
+  $("msg").textContent = "Hint used: streak reset and -5s.";
+  updateHud();
+});
+
+function levelDone() {
+  pause();
+  const bonus = Math.round(S.timeLeft) * 10 + S.lives * 50;
+  S.score += bonus;
+  let extra = "";
+  if (S.lives < START_LIVES && S.level % 3 === 0) { S.lives++; extra = "<p>Milestone: extra life!</p>"; }
+  updateHud();
+  showModal(`<h2>Level ${S.level} cleared! 🎉</h2><p>Bonus: <b>+${bonus}</b> (time + lives)</p>${extra}
+    <p>Next up: more pairs, less time, tougher words${S.level + 1 >= 3 ? ", and decoy definitions" : ""}.</p>
+    <button class="btn" id="go">Next level</button>`, () => { S.level++; startLevel(); });
+}
+
+function gameOver(reason) {
+  pause(); S.locked = true;
+  const newBest = S.score > best;
+  if (newBest) { best = S.score; localStorage.setItem("dianaswordgame-best", best); }
+  updateHud();
+  showModal(`<h2>${reason}</h2><p>You reached <b>level ${S.level}</b> with <b>${S.score.toLocaleString()}</b> points.</p>
+    ${newBest ? "<p>★ New best score!</p>" : ""}<button class="btn" id="go">Play again</button>`, newGame);
+}
+
+function showModal(html, onGo) {
+  $("modal").innerHTML = html; $("overlay").classList.remove("hidden");
+  $("go").addEventListener("click", () => { $("overlay").classList.add("hidden"); onGo(); });
+}
+
+// don't let the clock run while the tablet is locked or the tab is in the background
+document.addEventListener("visibilitychange", () => {
+  if (!S || !$("overlay").classList.contains("hidden")) return;
+  if (document.hidden) pause(); else if (S.matched < S.pairs.length && S.lives > 0) resume();
+});
+
+S = { level: 1, score: 0, streak: 0, lives: START_LIVES, hints: 2, timeLeft: 1, timeMax: 1, running: false, pairs: [], matched: 0 };
+updateHud();
+showModal(`<h2>🔤 Diana's Word Game</h2>
+  <ul>
+    <li>Tap a word, then the definition that fits it.</li>
+    <li>Beat the clock. It gets tighter every level.</li>
+    <li>A wrong match costs a heart and your streak.</li>
+    <li>Streaks multiply points (up to ×5).</li>
+    <li>From level 3, decoy definitions match nothing.</li>
+    <li>2 hints per game, but they cost time and streak.</li>
+  </ul><button class="btn" id="go">Start</button>`, newGame);
+</script>
+</body>
+</html>
