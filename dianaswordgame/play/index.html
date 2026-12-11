@@ -245,7 +245,7 @@ function startLevel() {
   $("words").replaceChildren(...shuffle(S.pairs).map(p => tile(p[0], "word", "w", p[0])));
   $("defs").replaceChildren(...shuffle(S.pairs.concat(decoys)).map(p => tile(p[1], "def", "d", p[0])));
   $("msg").textContent = decoys.length
-    ? `Watch out: ${decoys.length} definition${decoys.length > 1 ? "s" : ""} match nothing!`
+    ? (decoys.length > 1 ? `Watch out: ${decoys.length} definitions match nothing!` : "Watch out: 1 definition matches nothing!")
     : "Match each word to its meaning.";
   updateHud();
   resume();
