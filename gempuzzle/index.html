@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gem Puzzle - a 3D match-3 gem game for Windows | WilBrown Creative</title>
+<meta name="description" content="Gem Puzzle is a free 3D match-3 game for Windows. Swap faceted gems, chain combos and gild every tile on the board to clear each level.">
+<meta property="og:title" content="Gem Puzzle">
+<meta property="og:description" content="A free 3D match-3 gem game for Windows. Gild every tile to clear the level.">
+<meta property="og:image" content="https://wilbrown.net/gp-main.jpg">
+<link rel="icon" href="../favicon.ico">
+<style>
+  :root {
+    --ink: #1c1730;
+    --ink-soft: #5a5472;
+    --paper: #f5f2fb;
+    --card: #ffffff;
+    --accent: #6a3fc4;
+    --accent-dark: #3d2380;
+    --gold: #f2c230;
+    --line: #ddd5f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; opacity: .9; }
+
+  .hero {
+    position: relative; color: #fff; overflow: hidden;
+    background: linear-gradient(160deg, #0a0618 0%, #2a1458 55%, #5a30b0 100%);
+    padding: 120px 0 64px;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.04; margin: 0 0 14px; letter-spacing: -.01em; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40ch; margin: 0 0 28px; opacity: .92; }
+  .hero img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.15); cursor: zoom-in; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a2100; text-decoration: none; font-weight: 700; font-size: 1.15rem;
+    padding: 15px 28px; border-radius: 999px; box-shadow: 0 6px 0 #b98f14, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98f14, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 62ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--accent-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .band { background: #ebe5f8; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shot img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; background: #fff; }
+  .shot figcaption { color: var(--ink-soft); font-size: .92rem; margin-top: 6px; }
+  .shot { margin: 0; max-width: 860px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  .note { background: #fff6d6; border: 1px solid #efd88c; border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+  ul.req li { margin-bottom: 6px; }
+  code { background: #ebe5f8; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+
+  .cta { text-align: center; }
+  .cta .downloads { justify-content: center; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+  footer p { margin: 4px 0; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(8,6,20,.93); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshot</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Gem <span>Puzzle</span></h1>
+      <p class="tag">Swap sparkling 3D gems, chain big combos and gild every tile on the board to clear the level.</p>
+      <div class="downloads">
+        <a class="btn" href="https://github.com/willowbrown/gempuzzle/releases/latest/download/GemPuzzle-win-x64.zip">
+          Download free for Windows <small>Version 1.0 &middot; 57 MB</small>
+        </a>
+      </div>
+    </div>
+    <img class="zoom" src="../gp-main.jpg" alt="Gem Puzzle: an eight-by-eight board of faceted red, green, blue, gold and purple gems on dark stone tiles in a gold frame">
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>A match-3 with real depth</h2>
+    <p class="lead">Click a gem, then a neighbour, to swap them. Line up three or more of the same gem and the tiles beneath them turn to gold.</p>
+    <div class="features">
+      <div class="feature"><h3>Real 3D gems</h3><p>Seven cuts, from round brilliants to step cuts and crystal points, with sparkling facets that glint as they spin.</p></div>
+      <div class="feature"><h3>Gild every tile</h3><p>Every match turns the stone tiles under it to gold. Gild the whole board to clear the level.</p></div>
+      <div class="feature"><h3>Cascades and combos</h3><p>Gems fall and refill, and every chain reaction raises your multiplier. Matches of four or more earn bonus points.</p></div>
+      <div class="feature"><h3>Tougher boards</h3><p>Seven board shapes, from a full square to a ring or an hourglass. Purple tiles need two matches, and later levels add more gem types.</p></div>
+      <div class="feature"><h3>Hints and shuffles</h3><p>Stuck? Press Hint, or just wait and a possible swap will pulse. If no moves remain, the board reshuffles itself.</p></div>
+      <div class="feature"><h3>Sound effects</h3><p>Swaps, matches and gilded tiles all chime, climbing in pitch as your combo grows. Mute them any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <h2>Screenshot</h2>
+    <p class="lead">Click the picture to see it bigger.</p>
+    <figure class="shot">
+      <img class="zoom" src="../gp-main.jpg" alt="Gem Puzzle level 1 with the score, tile progress and hint button on the left and the 3D board on the right">
+      <figcaption>Level 1: five kinds of gem, and 64 stone tiles waiting to be gilded.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Open the downloaded <code>GemPuzzle-win-x64.zip</code> and extract it anywhere.</li>
+        <li>Double-click <code>GemPuzzle.exe</code> to play.</li>
+      </ol>
+      <div class="note"><strong>Windows may warn you the first time.</strong> The game is not code-signed, so Windows SmartScreen can say it protects your PC. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. The full source code is on <a href="https://github.com/willowbrown/gempuzzle">GitHub</a> if you want to check it.</div>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11, 64-bit</li>
+        <li>A mouse (click or drag to swap)</li>
+        <li>About 60 MB of disk space</li>
+        <li>Nothing else to install</li>
+      </ul>
+      <p style="color:var(--ink-soft)">Free, with no account and no ads. Nothing is uploaded.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to gild the board?</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Free for Windows.</p>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/gempuzzle/releases/latest/download/GemPuzzle-win-x64.zip">Download free for Windows <small>57 MB</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Gem Puzzle &middot; a <a href="../">WilBrown Creative</a> game</p>
+  <p><a href="https://github.com/willowbrown/gempuzzle">Source code on GitHub</a></p>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('img.zoom').forEach(i => i.addEventListener('click', () => { lbImg.src = i.src; lb.classList.add('open'); }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
