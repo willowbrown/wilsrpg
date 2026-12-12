@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Mix - a word game for Windows | WilBrown Creative</title>
+<meta name="description" content="Letter Mix is a free word game for Windows. Make words from a small group of letters across 12 levels, build combos and play a new daily challenge.">
+<meta property="og:title" content="Letter Mix">
+<meta property="og:description" content="A free word game for Windows. Make words from a small group of letters across 12 levels.">
+<meta property="og:image" content="https://wilbrown.net/lm-cover.jpg">
+<link rel="icon" href="../favicon.ico">
+<style>
+  :root {
+    --ink: #231a16;
+    --ink-soft: #6b5b52;
+    --paper: #faf5ee;
+    --card: #ffffff;
+    --accent: #d4562c;
+    --accent-dark: #8a3418;
+    --gold: #f08a5d;
+    --line: #eadccb;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px; color: #fff; font-weight: 600;
+  }
+  header.top a { color: #fff; text-decoration: none; }
+  header.top a:hover { text-decoration: underline; }
+  header.top nav a { margin-left: 22px; opacity: .9; }
+
+  .hero {
+    position: relative; color: #fff; overflow: hidden;
+    background: linear-gradient(160deg, #15131a 0%, #2a2130 55%, #5a3a3a 100%);
+    padding: 120px 0 64px;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.04; margin: 0 0 14px; letter-spacing: -.01em; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.tag { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40ch; margin: 0 0 28px; opacity: .92; }
+  .hero img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.15); cursor: zoom-in; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: #2a0f06; text-decoration: none; font-weight: 700; font-size: 1.15rem;
+    padding: 15px 28px; border-radius: 999px; box-shadow: 0 6px 0 #a8512a, 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #a8512a, 0 4px 10px rgba(0,0,0,.3); }
+  .btn small { font-weight: 500; font-size: .85rem; opacity: .8; }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 2rem; margin: 0 0 8px; }
+  section p.lead { color: var(--ink-soft); margin: 0 0 36px; max-width: 62ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--accent-dark); }
+  .feature p { margin: 0; color: var(--ink-soft); }
+
+  .band { background: #f3e8da; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shot img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); cursor: zoom-in; background: #fff; }
+  .shot figcaption { color: var(--ink-soft); font-size: .92rem; margin-top: 6px; }
+  .shot { margin: 0; max-width: 460px; }
+  .shots { display: flex; flex-wrap: wrap; gap: 28px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { padding-left: 1.2em; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  .note { background: #fff1d6; border: 1px solid #efd09a; border-radius: 12px; padding: 12px 16px; margin-top: 14px; font-size: .95rem; }
+  ul.req { padding-left: 1.2em; margin: 0; }
+  ul.req li { margin-bottom: 6px; }
+  code { background: #f3e8da; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+
+  .cta { text-align: center; }
+  .cta .downloads { justify-content: center; }
+  footer { padding: 36px 0 48px; color: var(--ink-soft); font-size: .9rem; text-align: center; }
+  footer p { margin: 4px 0; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(8,6,20,.93); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../">&larr; WilBrown Creative</a>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a></nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Letter <span>Mix</span></h1>
+      <p class="tag">Make words from a handful of letters, chain quick combos and find the word that uses them all.</p>
+      <div class="downloads">
+        <a class="btn" href="https://github.com/willowbrown/LetterMix/releases/latest/download/LetterMix-Setup.exe">
+          Download free for Windows <small>Version 1.0 &middot; 45 MB</small>
+        </a>
+      </div>
+      <p style="margin-top:10px;font-size:.95rem"><a style="color:#fff;font-weight:600;text-decoration:underline" href="https://github.com/willowbrown/LetterMix/releases/latest/download/LetterMix-Setup.zip">Prefer a zip? Download the installer as a .zip</a></p>
+    </div>
+    <img class="zoom" src="../lm-cover.jpg" alt="Letter Mix: six letter tiles, a x5 combo meter, power-ups and the list of words found so far">
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Easy to start, hard to put down</h2>
+    <p class="lead">Click the tiles, or just type. Spell words of three letters or more before the clock runs out. Every round hides one word that uses every letter.</p>
+    <div class="features">
+      <div class="feature"><h3>12 levels</h3><p>From four letters to seven, with bigger word goals and tighter clocks. From level 8 you must find the full-length word too.</p></div>
+      <div class="feature"><h3>Combos</h3><p>Find your next word within six seconds to build a multiplier up to x5. Slow down and it resets.</p></div>
+      <div class="feature"><h3>Power-ups and a shop</h3><p>Freeze the clock, add 15 seconds, reveal a word or double your points. Earn them, or spend the points you score in the shop.</p></div>
+      <div class="feature"><h3>Daily challenge</h3><p>One shared puzzle every day, with a 7-day record and a streak to protect. Everyone gets the same letters.</p></div>
+      <div class="feature"><h3>Make it yours</h3><p>Easy, Normal and Hard, light and dark themes, prestige stars for a permanent bonus, achievements and statistics.</p></div>
+      <div class="feature"><h3>Share the computer</h3><p>Each player gets their own save, settings and stats, plus three save slots. Nothing is uploaded anywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">Click a picture to see it bigger. The look is drawn entirely in code, with a light and a dark theme.</p>
+    <div class="shots">
+    <figure class="shot">
+      <img class="zoom" src="../lm-main.jpg" alt="Letter Mix in dark mode on level 6, with a x5 combo, four power-ups and ten of the twelve words found">
+      <figcaption>Dark mode, level 6: a x5 combo and ten of the twelve words found.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="zoom" src="../lm-light.jpg" alt="Letter Mix in light mode on the same level">
+      <figcaption>The same level in light mode.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap two">
+    <div>
+      <h2>How to install</h2>
+      <ol class="steps">
+        <li>Click <strong>Download free for Windows</strong> above.</li>
+        <li>Unzip the download anywhere you like, such as your Documents folder.</li>
+        <li>Start <strong>Letter Mix</strong> from the Start menu, or tick the box to add a desktop shortcut.</li>
+      </ol>
+      <div class="note"><strong>Windows may warn you the first time.</strong> The game is not code-signed, so Windows SmartScreen can say it protects your PC. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. The full source code is on <a href="https://github.com/willowbrown/LetterMix">GitHub</a> if you want to check it.</div>
+      <p style="color:var(--ink-soft);margin-top:14px">Prefer not to install anything? <a href="https://github.com/willowbrown/LetterMix/releases/latest/download/LetterMix-win-x64.zip">Download the portable zip</a>, extract it and run <code>LetterMix.exe</code>. To uninstall the installed version, use Windows Settings, Apps.</p>
+    </div>
+    <div>
+      <h2>What you need</h2>
+      <ul class="req">
+        <li>Windows 10 or 11, 64-bit</li>
+        <li>A mouse or a keyboard</li>
+        <li>About 120 MB of disk space</li>
+        <li>Nothing else to install</li>
+      </ul>
+      <p style="color:var(--ink-soft)">Free, with no account and no ads. Nothing is uploaded.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to make some words?</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Free for Windows.</p>
+    <div class="downloads">
+      <a class="btn" href="https://github.com/willowbrown/LetterMix/releases/latest/download/LetterMix-Setup.exe">Download free for Windows <small>45 MB</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Letter Mix &middot; a <a href="../">WilBrown Creative</a> game</p>
+  <p><a href="https://github.com/willowbrown/LetterMix">Source code on GitHub</a></p>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('img.zoom').forEach(i => i.addEventListener('click', () => { lbImg.src = i.src; lb.classList.add('open'); }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
