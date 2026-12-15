@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 500" shape-rendering="crispEdges">
+  <rect width="630" height="500" fill="#588D43"/>
+  <g fill="#9AD284">
+    <polygon points="40,430 160,370 280,430 160,490"/>
+    <polygon points="420,150 540,90 640,140 520,200"/>
+    <polygon points="-40,170 60,120 160,170 60,220"/>
+  </g>
+  <polygon points="-10,300 640,-25 640,70 -10,395" fill="#B8C76F"/>
+  <polygon points="-10,325 640,0 640,45 -10,370" fill="#352879"/>
+  <g stroke="#6C5EB5" stroke-width="3" stroke-dasharray="14 22"><line x1="0" y1="350" x2="630" y2="30"/><line x1="0" y1="338" x2="630" y2="18"/></g>
+  <polygon points="300,520 640,350 640,450 400,520" fill="#6C6C6C"/>
+  <line x1="360" y1="505" x2="640" y2="400" stroke="#fff" stroke-width="4" stroke-dasharray="26 20"/>
+  <g fill="#2E5A2B"><circle cx="90" cy="440" r="16"/><circle cx="130" cy="455" r="14"/><circle cx="545" cy="215" r="15"/><circle cx="585" cy="235" r="13"/><circle cx="60" cy="90" r="14"/></g>
+  <g fill="#9A3B2B"><polygon points="500,300 530,285 560,300 530,315"/></g><g fill="#B8B8B8"><polygon points="500,300 530,315 530,340 500,325"/><polygon points="530,315 560,300 560,325 530,340"/></g>
+  <!-- shadow -->
+  <g stroke="#1b2a18" stroke-width="12" opacity=".75"><line x1="215" y1="445" x2="395" y2="350"/><line x1="255" y1="360" x2="355" y2="430"/><line x1="195" y1="445" x2="215" y2="455"/></g>
+  <!-- plane -->
+  <g stroke-linecap="square">
+    <line x1="228" y1="315" x2="392" y2="232" stroke="#000" stroke-width="22"/>
+    <line x1="236" y1="270" x2="372" y2="345" stroke="#000" stroke-width="22"/>
+    <line x1="238" y1="276" x2="368" y2="346" stroke="#6C5EB5" stroke-width="14"/>
+    <line x1="232" y1="313" x2="390" y2="233" stroke="#fff" stroke-width="16"/>
+    <line x1="240" y1="218" x2="378" y2="292" stroke="#000" stroke-width="22"/>
+    <line x1="244" y1="222" x2="374" y2="292" stroke="#6C5EB5" stroke-width="14"/>
+    <line x1="212" y1="300" x2="246" y2="318" stroke="#6C5EB5" stroke-width="10"/>
+    <line x1="228" y1="285" x2="228" y2="312" stroke="#9A6759" stroke-width="8"/>
+    <line x1="395" y1="214" x2="408" y2="250" stroke="#ddd" stroke-width="6"/>
+    <rect x="300" y="248" width="22" height="14" fill="#000"/>
+  </g>
+  <g font-family="Consolas,'Courier New',monospace" font-weight="bold" text-anchor="middle">
+    <text x="318" y="118" font-size="78" fill="#000">THE BLUE ACE</text>
+    <text x="315" y="115" font-size="78" fill="#fff">THE BLUE ACE</text>
+    <text x="316" y="156" font-size="22" fill="#000">ISOMETRIC BIPLANE SHOOT-'EM-UP</text>
+    <text x="315" y="154" font-size="22" fill="#70A4B2">ISOMETRIC BIPLANE SHOOT-'EM-UP</text>
+  </g>
+</svg>
