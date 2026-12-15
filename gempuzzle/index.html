@@ -8,7 +8,8 @@
 <meta property="og:title" content="Gem Puzzle">
 <meta property="og:description" content="A free glass-gem match-3 game for Windows, Mac and Android. Gild every tile to clear the level.">
 <meta property="og:image" content="https://wilbrown.net/gp-main.jpg">
-<link rel="icon" href="../favicon.ico">
+<link rel="icon" type="image/png" href="../gp-icon.png">
+<link rel="apple-touch-icon" href="../gp-icon.png">
 <style>
   :root {
     --ink: #1c1730;
@@ -45,6 +46,7 @@
   .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.04; margin: 0 0 14px; letter-spacing: -.01em; }
   .hero h1 span { color: var(--gold); }
   .hero p.tag { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40ch; margin: 0 0 28px; opacity: .92; }
+  .hero img.logo { width: 96px; height: 96px; border: 0; border-radius: 0; margin: 0 0 14px; box-shadow: none; cursor: default; }
   .hero img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.15); cursor: zoom-in; }
   .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
@@ -101,17 +103,18 @@
 <div class="hero">
   <div class="wrap">
     <div>
+      <img class="logo" src="../gp-icon.png" alt="The Gem Puzzle icon: a blue cut gem with sparkles on a purple tile with a gold rim">
       <h1>Gem <span>Puzzle</span></h1>
       <p class="tag">Swap sparkling glass gems, chain big combos and gild every tile on the board to clear the level.</p>
       <div class="downloads">
         <a class="btn" href="https://github.com/willowbrown/gempuzzle/releases/latest/download/GemPuzzle-Setup.zip">
-          Download free for Windows <small>Version 3.3 &middot; 25 MB .zip</small>
+          Download free for Windows <small>Version 3.3.2 &middot; 25 MB .zip</small>
         </a>
         <a class="btn" href="https://github.com/willowbrown/gempuzzle/releases/latest/download/GemPuzzle-mac.zip">
-          Download free for Mac <small>Version 3.3 &middot; 42 MB .zip</small>
+          Download free for Mac <small>Version 3.3.2 &middot; 43 MB .zip</small>
         </a>
         <a class="btn" href="https://github.com/willowbrown/gempuzzle/releases/latest/download/GemPuzzle-android.apk">
-          Download free for Android <small>Version 3.3 &middot; 16 MB .apk</small>
+          Download free for Android <small>Version 3.3.2 &middot; 16 MB .apk</small>
         </a>
       </div>
       <p style="margin-top:10px;font-size:.95rem"><a style="color:#fff;font-weight:600;text-decoration:underline" href="https://github.com/willowbrown/gempuzzle/releases/latest/download/GemPuzzle-win-x64.zip">Windows, no installer: portable .zip</a> &middot; <a style="color:#fff;font-weight:600;text-decoration:underline" href="https://github.com/willowbrown/gempuzzle/releases/latest/download/GemPuzzle-android.zip">Android as a .zip</a></p>
