@@ -8,7 +8,8 @@
 <meta property="og:title" content="Gem Puzzle">
 <meta property="og:description" content="A free glass-gem match-3 game for Windows, Mac and Android. Gild every tile to clear the level.">
 <meta property="og:image" content="https://wilbrown.net/gp-main.jpg">
-<link rel="icon" href="../favicon.ico">
+<link rel="icon" type="image/png" href="../gp-icon.png">
+<link rel="apple-touch-icon" href="../gp-icon.png">
 <style>
   :root {
     --ink: #1c1730;
@@ -45,6 +46,7 @@
   .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); line-height: 1.04; margin: 0 0 14px; letter-spacing: -.01em; }
   .hero h1 span { color: var(--gold); }
   .hero p.tag { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40ch; margin: 0 0 28px; opacity: .92; }
+  .hero img.logo { width: 96px; height: 96px; border: 0; border-radius: 0; margin: 0 0 14px; box-shadow: none; cursor: default; }
   .hero img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.15); cursor: zoom-in; }
   .downloads { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
@@ -101,6 +103,7 @@
 <div class="hero">
   <div class="wrap">
     <div>
+      <img class="logo" src="../gp-icon.png" alt="The Gem Puzzle icon: a blue cut gem with sparkles on a purple tile with a gold rim">
       <h1>Gem <span>Puzzle</span></h1>
       <p class="tag">Swap sparkling glass gems, chain big combos and gild every tile on the board to clear the level.</p>
       <div class="downloads">
