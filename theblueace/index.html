@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blue Ace – an isometric biplane shoot-'em-up | WilBrown Creative</title>
+<meta name="description" content="The Blue Ace is a free retro isometric biplane shoot-'em-up for Windows, with keyboard and controller support: bomb ground targets, shoot down enemy planes and land to refuel.">
+<meta property="og:title" content="The Blue Ace">
+<meta property="og:description" content="A retro isometric biplane shoot-'em-up in 3D. Free for Windows, keyboard or controller.">
+<style>
+  :root { --ink:#e8eaf6; --soft:#aab0d0; --bg:#14122e; --card:#1f1c45; --line:#34306a; --accent:#8fa8ff; --gold:#f2c230; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header.top { padding:18px 28px; font-weight:600; } header.top a { color:#fff; text-decoration:none; }
+  .hero { padding:30px 0 56px; } .hero .wrap { display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center; }
+  .hero h1 { font-family:Consolas,"Courier New",monospace; font-size:clamp(2.6rem,8vw,5rem); line-height:1; margin:0 0 14px; letter-spacing:.03em; text-shadow:4px 4px 0 #000; }
+  .hero p { font-size:1.25rem; max-width:38ch; margin:0 0 26px; color:var(--soft); }
+  .hero img { width:100%; border-radius:14px; border:3px solid var(--line); display:block; image-rendering:pixelated; }
+  @media (max-width:820px){ .hero .wrap{grid-template-columns:1fr;} }
+  .btn { display:inline-block; background:var(--gold); color:#241a00; text-decoration:none; font-weight:700; font-size:1.2rem; padding:15px 30px; border-radius:999px; margin:0 10px 10px 0; }
+  .btn.alt { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.3); font-size:1rem; padding:12px 20px; }
+  section { padding:56px 0; } h2 { font-size:2rem; margin:0 0 8px; } .lead { color:var(--soft); margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; } .card h3 { margin:0 0 6px; color:var(--gold); font-size:1.05rem; } .card p { margin:0; color:var(--soft); }
+  .band { background:#100e26; border-block:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; } th,td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); } th { color:var(--gold); }
+  footer { padding:34px 0 46px; color:var(--soft); text-align:center; font-size:.9rem; }
+</style>
+</head>
+<body>
+<header class="top"><a href="../">&larr; WilBrown Creative</a></header>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>THE BLUE ACE</h1>
+    <p>Fly your biplane over an endless countryside: bomb the ground, down the enemy and land to refuel.</p>
+    <a class="btn" href="https://github.com/willowbrown/TheBlueAce/releases/latest/download/TheBlueAce-win-x64.zip">Download free for Windows</a>
+    <a class="btn alt" href="https://github.com/willowbrown/TheBlueAce">Source code</a>
+  </div>
+  <img src="../tba-cover.svg" alt="The Blue Ace: a biplane flying over an isometric river and airfield">
+</div></div>
+
+<section><div class="wrap">
+  <h2>Take to the skies</h2>
+  <p class="lead">A tribute to the classic 8-bit isometric flying shooters, rebuilt in 3D with Unity.</p>
+  <div class="grid">
+    <div class="card"><h3>Endless world</h3><p>Rivers, roads, villages and airfields are generated as you fly, and the enemy gets tougher every stage.</p></div>
+    <div class="card"><h3>Guns and bombs</h3><p>Shoot down enemy planes, strafe tanks, and drop bombs on anti-aircraft guns, fuel depots and ships.</p></div>
+    <div class="card"><h3>Fuel and landing</h3><p>Your fuel runs down. Land on an airfield to refuel and repair, then take off again.</p></div>
+    <div class="card"><h3>Controller ready</h3><p>Play with keyboard or gamepad, with a built-in controller setup page to rebind buttons and test your sticks.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Install and controls</h2>
+  <p class="lead">Windows 10 or 11 (64-bit). Download the zip, unzip it anywhere and run <strong>TheBlueAce.exe</strong>. Windows may show a SmartScreen warning because the game is unsigned: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  <table>
+    <tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr>
+    <tr><td>Move plane</td><td>Arrow keys</td><td>Left stick or D-pad</td></tr>
+    <tr><td>Climb / dive</td><td>A / Z (or W / S)</td><td>RB / LB, or right stick</td></tr>
+    <tr><td>Machine gun</td><td>Space or F</td><td>A or RT</td></tr>
+    <tr><td>Drop bombs</td><td>B or X</td><td>X or B</td></tr>
+    <tr><td>Pause / mute</td><td>P / M</td><td>Start / Back</td></tr>
+    <tr><td>Controller setup</td><td>C (title or pause screen)</td><td>Y (title or pause screen)</td></tr>
+  </table>
+  <p style="margin-top:26px"><a class="btn" href="https://github.com/willowbrown/TheBlueAce/releases/latest/download/TheBlueAce-win-x64.zip">Download for Windows</a> <a class="btn alt" href="https://github.com/willowbrown/TheBlueAce/releases">All releases</a></p>
+</div></section>
+<footer><div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div></footer>
+</body></html>
