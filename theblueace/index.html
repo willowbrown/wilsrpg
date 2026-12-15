@@ -26,6 +26,8 @@
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; } .card h3 { margin:0 0 6px; color:var(--gold); font-size:1.05rem; } .card p { margin:0; color:var(--soft); }
   .band { background:#100e26; border-block:1px solid var(--line); }
   table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; } th,td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); } th { color:var(--gold); }
+  .shots { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; } .shots a { display:block; } .shots a.wide { grid-column:1/-1; } .shots img { width:100%; display:block; border-radius:10px; border:2px solid var(--line); }
+  @media (max-width:640px){ .shots{grid-template-columns:1fr;} }
   footer { padding:34px 0 46px; color:var(--soft); text-align:center; font-size:.9rem; }
 </style>
 </head>
@@ -50,6 +52,18 @@
     <div class="card"><h3>Guns and bombs</h3><p>Shoot down enemy planes, strafe tanks, and drop bombs on anti-aircraft guns, fuel depots and ships.</p></div>
     <div class="card"><h3>Fuel and landing</h3><p>Your fuel runs down. Land on an airfield to refuel and repair, then take off again.</p></div>
     <div class="card"><h3>Controller ready</h3><p>Play with keyboard or gamepad, with a built-in controller setup page to rebind buttons and test your sticks.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Screenshots</h2>
+  <p class="lead">Captured from the game itself.</p>
+  <div class="shots">
+    <a href="../tba-dogfight.png"><img src="../tba-dogfight.png" alt="Dogfight over the river with a ship, tank and houses below" loading="lazy"></a>
+    <a href="../tba-flying.png"><img src="../tba-flying.png" alt="Flying over the river past a gun emplacement" loading="lazy"></a>
+    <a href="../tba-bombing.png"><img src="../tba-bombing.png" alt="Dropping bombs near a road and field" loading="lazy"></a>
+    <a href="../tba-title.png"><img src="../tba-title.png" alt="The title screen with keyboard and controller controls" loading="lazy"></a>
+    <a href="../tba-controller.png" class="wide"><img src="../tba-controller.png" alt="The controller setup page with rebinding and a live test panel" loading="lazy"></a>
   </div>
 </div></section>
 
