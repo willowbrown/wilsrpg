@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaker 3D – a Quake-style multiplayer shooter | WilBrown Creative</title>
+<meta name="description" content="Quaker 3D is a free Quake-style first-person shooter for Windows: 12 levels, 3 difficulties, bloody 3D monsters and bosses, and solo, co-op or PvP deathmatch online for up to 8 players.">
+<meta property="og:title" content="Quaker 3D">
+<meta property="og:description" content="12 levels, 3D monsters, bosses and blood. Solo, co-op or PvP for up to 8 players. Free for Windows.">
+<meta property="og:image" content="https://wilbrown.net/q3d-level.png">
+<style>
+  :root { --ink:#ece4e0; --soft:#b3a7a2; --bg:#150e0e; --card:#221615; --line:#3e2a28; --red:#e5322d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--red); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header.top { position:absolute; top:0; left:0; right:0; z-index:2; padding:18px 28px; font-weight:600; }
+  header.top a { color:#fff; text-decoration:none; }
+  .hero { position:relative; min-height:86vh; display:flex; align-items:flex-end; color:#fff; background:#000 url("../q3d-level.png") center/cover no-repeat; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.05) 35%,rgba(0,0,0,.92)); }
+  .hero .wrap { position:relative; z-index:1; padding-bottom:60px; }
+  .hero h1 { font-size:clamp(2.8rem,9vw,6rem); line-height:1; margin:0 0 12px; letter-spacing:.04em; text-shadow:0 3px 18px #000; }
+  .hero p { font-size:1.3rem; max-width:40ch; margin:0 0 26px; text-shadow:0 2px 10px #000; }
+  .btn { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-weight:700; font-size:1.2rem; padding:15px 30px; border-radius:999px; margin:0 10px 10px 0; }
+  .btn.alt { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); font-size:1rem; padding:12px 20px; }
+  section { padding:64px 0; } h2 { font-size:2rem; margin:0 0 8px; } .lead { color:var(--soft); margin:0 0 30px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; } .card h3 { margin:0 0 6px; color:var(--red); font-size:1.05rem; } .card p { margin:0; color:var(--soft); }
+  .band { background:#0f0909; border-block:1px solid var(--line); }
+  .shots { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; } .shots img { width:100%; border-radius:12px; border:1px solid var(--line); display:block; } .shots img.wide { grid-column:1/-1; }
+  @media (max-width:680px){ .shots{grid-template-columns:1fr;} }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; } th,td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); } th { color:var(--red); }
+  ol.b { columns:2; padding-left:1.4em; } @media (max-width:680px){ ol.b{columns:1;} }
+  footer { padding:34px 0 46px; color:var(--soft); text-align:center; font-size:.9rem; }
+</style>
+</head>
+<body>
+<header class="top"><a href="../">&larr; WilBrown Creative</a></header>
+<div class="hero"><div class="wrap">
+  <h1>QUAKER 3D</h1>
+  <p>Twelve levels, monsters and bosses in full 3D, and a lot of blood. Play alone, team up, or fight each other.</p>
+  <a class="btn" href="https://github.com/willowbrown/Quaker3D/releases/latest/download/Quaker3D-win-x64.zip">Download free for Windows</a>
+  <a class="btn alt" href="https://github.com/willowbrown/Quaker3D">Source code</a>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Fight your way through</h2>
+  <p class="lead">A fast Quake-style first-person shooter, built in Unity. Every hit sprays blood that splatters the walls and floor, then dries and fades away.</p>
+  <div class="grid">
+    <div class="card"><h3>12 levels</h3><p>Twelve maze-like levels in different colour themes, growing bigger and deadlier. Boss fights on levels 4, 8 and 12.</p></div>
+    <div class="card"><h3>3D monsters</h3><p>Horned grunts, spiked hounds, one-eyed floaters and hulking boss demons, all built and animated in 3D.</p></div>
+    <div class="card"><h3>Three difficulties</h3><p>Easy, Normal or Hard for solo and co-op: tougher enemies, more of them, fewer pickups.</p></div>
+    <div class="card"><h3>Up to 8 players</h3><p>Co-op against the monsters, or PvP deathmatch to 10 frags. Host a game and share your IP.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Screenshots</h2><p class="lead">Real in-game captures.</p>
+  <div class="shots">
+    <img class="wide" src="../q3d-level.png" alt="A floating one-eyed demon in an Ember Foundry corridor">
+    <img src="../q3d-creatures.png" alt="A grunt, hound, floater, boss and soldier in a line">
+    <img src="../q3d-gore.png" alt="Blood splatters and gore on the floor">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The twelve levels</h2>
+  <ol class="b">
+    <li>Entry Hall</li><li>The Cellars</li><li>Rusty Works</li><li>Warden's Keep &ndash; boss</li>
+    <li>Frozen Vaults</li><li>Toxic Sewers</li><li>Ember Foundry</li><li>Iron Citadel &ndash; boss</li>
+    <li>Shadow Maze</li><li>Crimson Halls</li><li>Void Gate</li><li>The Overlord &ndash; final boss</li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Install and controls</h2>
+  <p class="lead">Windows 10 or 11 (64-bit). Download the zip, unzip it anywhere and run <strong>Quaker3D.exe</strong>. If Windows says "protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  <table>
+    <tr><th>Action</th><th>Keys</th></tr>
+    <tr><td>Move / sprint / jump</td><td>W A S D / Shift / Space</td></tr>
+    <tr><td>Look</td><td>Mouse</td></tr>
+    <tr><td>Fire</td><td>Left click</td></tr>
+    <tr><td>Scoreboard / menu</td><td>Tab / Esc</td></tr>
+  </table>
+  <h2 style="margin-top:40px">Playing online</h2>
+  <p class="lead">Pick <strong>Host Co-op</strong> or <strong>Host PvP</strong> on the main menu. Friends on your network choose <strong>Join</strong> and type the IP address shown at the top of your screen. To play over the internet, forward <strong>UDP port 7777</strong> on the host's router (or use a VPN such as Tailscale), and give friends your public IP. Windows may ask to allow the game through its firewall the first time you host.</p>
+  <p style="margin-top:26px"><a class="btn" href="https://github.com/willowbrown/Quaker3D/releases/latest/download/Quaker3D-win-x64.zip">Download Quaker 3D</a></p>
+</div></section>
+<footer><div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div></footer>
+</body></html>
