@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timber &amp; Iron &ndash; 3D axe throwing | WilBrown Creative</title>
+<meta name="description" content="Timber &amp; Iron is a free 3D axe throwing game for Windows: aim, time your throw and make the blade stick.">
+<link rel="icon" type="image/png" href="../ti-icon.png">
+<meta property="og:title" content="Timber &amp; Iron">
+<meta property="og:description" content="Free 3D axe throwing for Windows.">
+<meta property="og:image" content="https://wilbrown.net/ti-main.jpg">
+<style>
+  :root { --ink:#f6efe4; --soft:#cdbba3; --bg:#1c130d; --card:#2b1d13; --line:#5a3d26; --accent:#f0b978; --gold:#f2c230; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header.top { padding:18px 28px; font-weight:600; } header.top a { color:#fff; text-decoration:none; }
+  .hero { padding:30px 0 56px; } .hero .wrap { display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center; }
+  .hero h1 { font-size:clamp(2.6rem,8vw,4.6rem); line-height:1; margin:0 0 14px; text-shadow:4px 4px 0 #000; }
+  .hero p { font-size:1.25rem; max-width:38ch; margin:0 0 26px; color:var(--soft); }
+  .hero img.logo { width:96px; height:96px; border:0; margin:0 0 14px; }
+  .hero img { width:100%; border-radius:14px; border:3px solid var(--line); display:block; }
+  @media (max-width:820px){ .hero .wrap{grid-template-columns:1fr;} }
+  .btn { display:inline-block; background:var(--gold); color:#241a00; text-decoration:none; font-weight:700; font-size:1.2rem; padding:15px 30px; border-radius:999px; margin:0 10px 10px 0; }
+  .btn.alt { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.3); font-size:1rem; padding:12px 20px; }
+  section { padding:56px 0; } h2 { font-size:2rem; margin:0 0 8px; } .lead { color:var(--soft); margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; } .card h3 { margin:0 0 6px; color:var(--gold); font-size:1.05rem; } .card p { margin:0; color:var(--soft); }
+  .band { background:#140d08; border-block:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; } th,td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); } th { color:var(--gold); }
+  .shots { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; } .shots img { width:100%; display:block; border-radius:10px; border:2px solid var(--line); }
+  @media (max-width:640px){ .shots{grid-template-columns:1fr;} }
+  footer { padding:34px 0 46px; color:var(--soft); text-align:center; font-size:.9rem; }
+</style>
+</head>
+<body>
+<header class="top"><a href="../">&larr; WilBrown Creative</a></header>
+<div class="hero"><div class="wrap">
+  <div>
+    <img class="logo" src="../ti-icon.png" alt="The Timber &amp; Iron icon">
+    <h1>TIMBER &amp; IRON</h1>
+    <p>3D axe throwing: aim, wind up and let go at just the right moment so the blade lands first.</p>
+    <a class="btn" href="https://github.com/willowbrown/TimberAndIron/releases/latest/download/TimberAndIron-Setup.zip">Download installer for Windows</a>
+    <a class="btn" href="https://github.com/willowbrown/TimberAndIron/releases/latest/download/TimberAndIron-win-x64.zip">Download free for Windows</a>
+    <a class="btn alt" href="https://github.com/willowbrown/TimberAndIron">Source code</a>
+  </div>
+  <img src="../ti-main.jpg" alt="Two axes stuck in the target after a kill shot">
+</div></div>
+
+<section><div class="wrap">
+  <h2>Step up to the line</h2>
+  <p class="lead">Built in Unity, with 10 throws to a match.</p>
+  <div class="grid">
+    <div class="card"><h3>Time the rotation</h3><p>Too hard or too soft and the axe bounces off. The green zone on the power meter shows where it sticks.</p></div>
+    <div class="card"><h3>Three distances</h3><p>Throw from 4 m, 5 m and 6.5 m, each with its own timing.</p></div>
+    <div class="card"><h3>Score</h3><p>The rings are worth 1 to 6 points and the blue kill shot dots are worth 8. Your best score is saved.</p></div>
+    <div class="card"><h3>Steady hands</h3><p>Your aim drifts more the longer you hold the axe back.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Screenshots</h2>
+  <p class="lead">Captured from the game itself.</p>
+  <div class="shots">
+    <a href="../ti-title.jpg"><img src="../ti-title.jpg" alt="The Timber &amp; Iron title screen" loading="lazy"></a>
+    <a href="../ti-aim.jpg"><img src="../ti-aim.jpg" alt="Lining up a throw with the power meter" loading="lazy"></a>
+    <a href="../ti-flying.jpg"><img src="../ti-flying.jpg" alt="An axe spinning toward the target" loading="lazy"></a>
+    <a href="../ti-far.jpg"><img src="../ti-far.jpg" alt="A bullseye from 6.5 metres" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Install and controls</h2>
+  <p class="lead"><strong>Windows</strong> 10 or 11 (64-bit). Unzip the installer and run <strong>TimberAndIron-Setup.exe</strong>, or unzip the portable version and run <strong>AxeThrowing.exe</strong>. Windows may show a SmartScreen warning because the game is unsigned: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  <table>
+    <tr><th>Action</th><th>Keyboard and mouse</th></tr>
+    <tr><td>Aim</td><td>Mouse</td></tr>
+    <tr><td>Wind up and throw</td><td>Hold and release the left button</td></tr>
+    <tr><td>Cancel a wind-up</td><td>Right click</td></tr>
+    <tr><td>Show or hide the green zone</td><td>H</td></tr>
+    <tr><td>Start a match</td><td>Space</td></tr>
+    <tr><td>Back to title, or quit</td><td>Esc</td></tr>
+  </table>
+</div></section>
+<footer><div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div></footer>
+</body></html>
