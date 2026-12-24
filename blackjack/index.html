@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackjack 3D &ndash; 21 with lifelike players | WilBrown Creative</title>
+<meta name="description" content="Blackjack 3D is a free 3D blackjack game for Windows: play alone or host a table for friends. Play chips only.">
+<link rel="icon" type="image/png" href="../bj-icon.png">
+<link rel="apple-touch-icon" href="../bj-icon.png">
+<meta property="og:title" content="Blackjack 3D">
+<meta property="og:description" content="Free 3D blackjack for Windows, alone or with friends.">
+<meta property="og:image" content="https://wilbrown.net/bj-main.jpg">
+<style>
+  :root { --ink:#eef4fc; --soft:#bcd3c6; --bg:#0d241b; --card:#163527; --line:#2d5c46; --accent:#8fe0b4; --gold:#f2c230; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header.top { padding:18px 28px; font-weight:600; } header.top a { color:#fff; text-decoration:none; }
+  .hero { padding:30px 0 56px; } .hero .wrap { display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center; }
+  .hero h1 { font-size:clamp(2.6rem,8vw,5rem); line-height:1; margin:0 0 14px; letter-spacing:.03em; text-shadow:4px 4px 0 #000; }
+  .hero p { font-size:1.25rem; max-width:38ch; margin:0 0 26px; color:var(--soft); }
+  .hero img.logo { width:96px; height:96px; border:0; border-radius:0; margin:0 0 14px; }
+  .hero img { width:100%; border-radius:14px; border:3px solid var(--line); display:block; }
+  @media (max-width:820px){ .hero .wrap{grid-template-columns:1fr;} }
+  .btn { display:inline-block; background:var(--gold); color:#241a00; text-decoration:none; font-weight:700; font-size:1.2rem; padding:15px 30px; border-radius:999px; margin:0 10px 10px 0; }
+  .btn.alt { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.3); font-size:1rem; padding:12px 20px; }
+  section { padding:56px 0; } h2 { font-size:2rem; margin:0 0 8px; } .lead { color:var(--soft); margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; } .card h3 { margin:0 0 6px; color:var(--gold); font-size:1.05rem; } .card p { margin:0; color:var(--soft); }
+  .band { background:#081912; border-block:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; } th,td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); } th { color:var(--gold); }
+  .shots { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; } .shots a { display:block; } .shots a.wide { grid-column:1/-1; } .shots img { width:100%; display:block; border-radius:10px; border:2px solid var(--line); }
+  @media (max-width:640px){ .shots{grid-template-columns:1fr;} }
+  footer { padding:34px 0 46px; color:var(--soft); text-align:center; font-size:.9rem; }
+</style>
+</head>
+<body>
+<header class="top"><a href="../">&larr; WilBrown Creative</a></header>
+<div class="hero"><div class="wrap">
+  <div>
+    <img class="logo" src="../bj-icon.png" alt="The Blackjack 3D icon: an ace and a jack behind a casino chip">
+    <h1>BLACKJACK</h1>
+    <p>Take a chair at a 3D table with lifelike players. Play on your own, or host a game and let friends join from the lobby.</p>
+    <a class="btn" href="https://github.com/willowbrown/Blackjack3D/releases/latest/download/Blackjack3D-Setup.zip">Download installer for Windows</a>
+    <a class="btn alt" href="https://github.com/willowbrown/Blackjack3D">Source code</a>
+  </div>
+  <img src="../bj-main.jpg" alt="Players and a dealer around a green 3D blackjack table">
+</div></div>
+
+<section><div class="wrap">
+  <h2>Take a seat</h2>
+  <p class="lead">Play chips only: no real money.</p>
+  <div class="grid">
+    <div class="card"><h3>Lifelike players</h3><p>Rigged people who breathe, blink, look around and react. Pick the one you want to be.</p></div>
+    <div class="card"><h3>Names in the lobby</h3><p>Everyone types their name, and the host sees who has joined before starting the game.</p></div>
+    <div class="card"><h3>Play with friends</h3><p>Up to five people at a table. Computer players can fill the empty chairs.</p></div>
+    <div class="card"><h3>Full rules</h3><p>Blackjack pays 3 to 2, with insurance, double down, split and surrender.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Screenshots</h2>
+  <p class="lead">Captured from the game itself.</p>
+  <div class="shots">
+    <a href="../bj-lobby.jpg" class="wide"><img src="../bj-lobby.jpg" alt="The lobby with a name box, six avatars and buttons to play, host or join" loading="lazy"></a>
+    <a href="../bj-seated.jpg" class="wide"><img src="../bj-seated.jpg" alt="The view from your seat across the table" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Install and play</h2>
+  <p class="lead"><strong>Windows</strong> 10 or 11 (64-bit): unzip the installer and run <strong>Blackjack3D-Setup.exe</strong>. Windows may show a SmartScreen warning because the game is unsigned: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  <p class="lead"><strong>Online play:</strong> the host chooses <strong>Host a game</strong>. On the same network, others click the table listed in their lobby or type the host's address. Allow the game through the Windows firewall when asked. Over the internet the host must forward TCP port 27525 on their router, and others type the host's public IP address. There is no password and the connection is not encrypted, so share the address only with people you want at your table.</p>
+  <table>
+    <tr><th>Action</th><th>Keyboard</th></tr>
+    <tr><td>Hit</td><td>H</td></tr>
+    <tr><td>Stand</td><td>S</td></tr>
+    <tr><td>Double down</td><td>D</td></tr>
+    <tr><td>Split</td><td>P</td></tr>
+    <tr><td>Surrender</td><td>R</td></tr>
+    <tr><td>Deal</td><td>Space</td></tr>
+  </table>
+  <p style="margin-top:26px"><a class="btn" href="https://github.com/willowbrown/Blackjack3D/releases/latest/download/Blackjack3D-Setup.zip">Download installer</a> <a class="btn alt" href="https://github.com/willowbrown/Blackjack3D/releases">All releases</a></p>
+</div></section>
+<footer><div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative &middot; People and animations: Microsoft Rocketbox (MIT)</div></footer>
+</body></html>
