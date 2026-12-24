@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Play Diana's Texas Hold'em &ndash; WilBrown Creative</title>
+<link rel="icon" type="image/png" href="../../dh-icon.png">
+<style>
+  html, body { margin:0; height:100%; background:#0d2a1c; color:#f2f7f2; font-family:"Segoe UI",system-ui,sans-serif; overflow:hidden; }
+  header { height:40px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; }
+  header a, header button { color:#9fe0b8; background:none; border:0; font:inherit; cursor:pointer; text-decoration:none; padding:0; }
+  main { height:calc(100% - 40px); display:flex; align-items:center; justify-content:center; }
+  canvas { width:min(100vw, calc((100vh - 40px) * 16 / 9)); aspect-ratio:16/9; display:block; }
+  #loading { position:absolute; top:50%; left:0; right:0; text-align:center; }
+</style>
+</head>
+<body>
+<header><a href="../">&larr; About the game</a><button id="full" type="button">Full screen</button></header>
+<main><canvas id="unity-canvas" tabindex="-1"></canvas></main>
+<div id="loading">Loading&hellip;</div>
+<script src="Build/play.loader.js"></script>
+<script>
+  var canvas = document.querySelector("#unity-canvas"), loading = document.querySelector("#loading");
+  canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  createUnityInstance(canvas, {
+    dataUrl: "Build/play.data.unityweb",
+    frameworkUrl: "Build/play.framework.js.unityweb",
+    codeUrl: "Build/play.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "wilbrown.net",
+    productName: "Diana's Texas Hold'em",
+    productVersion: "1.0.0",
+    // keeps the saved record between visits
+    autoSyncPersistentDataPath: true
+  }, function (progress) {
+    loading.textContent = "Loading " + Math.round(progress * 100) + "%";
+  }).then(function (game) {
+    loading.hidden = true;
+    document.querySelector("#full").onclick = function () { game.SetFullscreen(1); };
+  }).catch(function (message) {
+    loading.textContent = "The game could not start: " + message;
+  });
+</script>
+</body>
+</html>
