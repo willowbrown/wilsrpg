@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quaker 3D – a Quake-style multiplayer shooter | WilBrown Creative</title>
-<meta name="description" content="Quaker 3D is a free Quake-style first-person shooter for Windows: 24 torch-lit levels, 10 weapons, 6 armors, 3 difficulties, bloody 3D monsters and bosses that leave broken corpses, and solo, co-op or PvP deathmatch online for up to 8 players.">
+<meta name="description" content="Quaker 3D is a free Quake-style first-person shooter for Windows: 24 torch-lit levels, 10 weapons, monsters and bosses, solo, co-op, deathmatch and Team Battle.">
 <meta property="og:title" content="Quaker 3D">
-<meta property="og:description" content="24 dark torch-lit levels, 10 weapons, 6 armors, 3D monsters, bosses and gore. Solo, co-op or PvP for up to 8 players. Free for Windows.">
-<meta property="og:image" content="https://wilbrown.net/q3d-level.png">
+$124 dark torch-lit levels, 10 weapons, 3D monsters and bosses. Solo, co-op, deathmatch and Team Battle. Free for Windows.">
+<meta property="og:image" content="https://wilbrown.net/q3du-level.png">
 <style>
   :root { --ink:#ece4e0; --soft:#b3a7a2; --bg:#150e0e; --card:#221615; --line:#3e2a28; --red:#e5322d; }
   * { box-sizing: border-box; }
@@ -16,7 +16,7 @@
   .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
   header.top { position:absolute; top:0; left:0; right:0; z-index:2; padding:18px 28px; font-weight:600; }
   header.top a { color:#fff; text-decoration:none; }
-  .hero { position:relative; min-height:86vh; display:flex; align-items:flex-end; color:#fff; background:#000 url("../q3d-level.png") center/cover no-repeat; }
+  .hero { position:relative; min-height:86vh; display:flex; align-items:flex-end; color:#fff; background:#000 url("../q3du-level.png") center/cover no-repeat; }
   .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.05) 35%,rgba(0,0,0,.92)); }
   .hero .wrap { position:relative; z-index:1; padding-bottom:60px; }
   .hero h1 { font-size:clamp(2.8rem,9vw,6rem); line-height:1; margin:0 0 12px; letter-spacing:.04em; text-shadow:0 3px 18px #000; }
@@ -38,139 +38,37 @@
 <header class="top"><a href="../">&larr; WilBrown Creative</a></header>
 <div class="hero"><div class="wrap">
   <h1>QUAKER 3D</h1>
-  <p>Twenty-four dark dungeon levels, ten weapons, six armors, monsters and bosses in full 3D, and a lot of blood. Play alone, team up, or fight each other.</p>
-  <a class="btn" href="https://github.com/willowbrown/Quaker3D/releases/latest/download/Quaker3D-Setup.zip">Download installer for Windows (.zip)</a> <a class="btn" style="background:transparent;border:2px solid currentColor" href="https://github.com/willowbrown/Quaker3D/releases/latest/download/Quaker3D-win-x64.zip">Portable zip</a> <a class="btn" style="background:transparent;border:2px solid currentColor" href="https://github.com/willowbrown/Quaker3D/releases/latest/download/Quaker3D-android.apk">Android tablet or phone (.apk)</a>
-  <a class="btn alt" href="https://github.com/willowbrown/Quaker3D">Source code</a>
+  <p>Twenty-four dark dungeon levels, ten weapons, monsters and bosses in full 3D, and a lot of blood. Play alone, team up, or fight each other.</p>
+  <a class="btn" href="https://github.com/willowbrown/Quaker3D/releases/download/unreal-v0.1/Quaker3D_Unreal-Setup.zip">Download for Windows (.zip)</a>
+  <a class="btn alt" href="https://github.com/willowbrown/Quaker3D_Unreal">Source code</a>
 </div></div>
 
 <section><div class="wrap">
   <h2>Fight your way through</h2>
-  <p class="lead">A fast Quake-style first-person shooter, built in Unity. Muddy stone walls, flickering torches and dark fog set the mood. Every hit sprays blood that splatters the walls and floor, then dries and fades away, and every kill leaves a broken, bloody body behind.</p>
+  <p class="lead">A fast Quake-style first-person shooter, built in Unreal Engine 5. It is a preview: network play has only been tested with a small number of copies.</p>
   <div class="grid">
-    <div class="card"><h3>24 levels</h3><p>Twenty-four maze-like dungeon levels in twelve colour moods, growing bigger and deadlier, each with two floors joined by stairs and ramps. Boss fights on every fourth level, ending with the Dread Emperor.</p></div>
-    <div class="card"><h3>Two floors, stairs and ramps</h3><p>Every map has an upper floor with its own rooms, monsters and loot. Climb the staircase or take the long ramp, and monsters follow you up and down. Ceilings are tall and the stairs are solid.</p></div>
-    <div class="card"><h3>Health boxes and drops</h3><p>White medkits with the health snake heal you when you walk over them, then vanish. Health, ammo and armor also turn up at random places on either floor as you play.</p></div>
-    <div class="card"><h3>Weapons on the floor in 3D</h3><p>Every gun you can pick up is a detailed 3D model with metal, wood and rubber, bobbing over a glowing ring.</p></div>
-    <div class="card"><h3>Respawn anywhere</h3><p>When you die you come back at a random spot on either floor, away from the action, in Team Battle too (not at your base). Press F11 or Alt+Enter to toggle fullscreen.</p></div>
-    <div class="card"><h3>Undead soldiers</h3><p>From level 2 on, huge undead soldiers lurch out of the dark: helmets dented, ribs showing, green eyes glowing, and a six-barrel minigun in their hands. They stand their ground and mow you down from across the room, so find cover.</p></div>
-    <div class="card"><h3>Boss fights</h3><p>The bosses on levels 4, 8, 12, 16, 20 and 24 are huge: up to seven metres tall, with a health bar across the top of the screen. They roar, stomp the ground to hurt everyone nearby, hurl volleys of fireballs and go into a rage when hurt. The screen shakes with every blow.</p></div>
-    <div class="card"><h3>3D monsters</h3><p>Horned grunts, spiked hounds, one-eyed floaters, minigun-armed undead soldiers and hulking boss demons, all built and animated in 3D.</p></div>
-    <div class="card"><h3>Ten weapons</h3><p>Pistol, shotgun, machine gun, rocket launcher, plasma rifle, a piercing railgun, a flamethrower, a chainsaw, a spinning-barrel minigun and a chain lightning gun, with plenty of ammo for each.</p></div>
-    <div class="card"><h3>Save and continue</h3><p>Single player can be saved at any time: press F5 or use Save Game in the pause menu. Next time, pick Continue Saved Game on the Single Player page and you are back exactly where you left off, with the same monsters alive and hurt, the same pickups gone and the same map explored.</p></div>
-    <div class="card"><h3>Level map</h3><p>A mini map in the corner and a full map on the M key fill in as you explore, with an arrow for you, dots for your team, and the stairs and ramps between floors marked in orange.</p></div>
-    <div class="card"><h3>Minigun &amp; lightning gun</h3><p>The minigun spins up six barrels and rips through ammo. The lightning gun zaps what you aim at, then arcs to the enemies around it.</p></div>
-    <div class="card"><h3>Chainsaw</h3><p>Out of ammo? Get up close. The chainsaw never runs dry and shreds everything in front of you, with a rattling engine and plenty of blood.</p></div>
-    <div class="card"><h3>Flamethrower</h3><p>Found from level 5 on, usually upstairs. It sprays a wall of real-looking fire across a 13 metre cone that burns everything in front of you, around corners of cover and all. Torches and braziers burn with real flames, embers and smoke too.</p></div>
-    <div class="card"><h3>Six armors</h3><p>Leather Vest up to Titan Armor, each better than the last. Armor soaks up a share of every hit before your health does.</p></div>
-    <div class="card"><h3>Dungeon atmosphere</h3><p>Chunky pixel-stone walls, flagstone floors, dim ambient light, flickering torches and fog, with a different colour mood on every level.</p></div>
-    <div class="card"><h3>Gore that stays</h3><p>Dead monsters leave toppled, blood-soaked husks with torn-off limbs, bones and entrails lying in pools of blood.</p></div>
-    <div class="card"><h3>Eerie single player</h3><p>A slow, unsettling music loop, far-off whispers, creaks, chains, moans, scratching and howls from around you, and a heartbeat when your health is low. All of it is made in code, with its own Music volume slider. It plays in single player only. The sounds were checked for errors and timing but not tuned by ear yet.</p></div>
-    <div class="card"><h3>Gold key and locked vault</h3><p>In single player, from level 5, an iron door with a gold lock seals a vault holding the best armor and a strong gun. Find the gold key in another room, carry it to the door and it slides open. In network games the vault stays sealed.</p></div>
-    <div class="card"><h3>Sound and video options</h3><p>Weapon, explosion and pain sound effects, with volume sliders. Fullscreen, resolution, quality, vsync and field of view in the Options menu.</p></div>
-    <div class="card"><h3>Three difficulties</h3><p>Easy, Normal or Hard for solo and co-op: tougher enemies, more of them, fewer pickups.</p></div>
-    <div class="card"><h3>Team Battle, up to 18 players</h3><p>Red against Blue in capture the flag. It is played on the outdoor Open Field, with buildings, crates and walls, and a headquarters for each team where the flag is kept. Pick one of nine classes: Runner, Trooper, Burner, Bomber, Tank, Builder, Healer, Marksman or Infiltrator, each with its own weapons, speed and special ability.</p></div>
-    <div class="card"><h3>Up to 8 players</h3><p>Co-op against the monsters, or PvP deathmatch to 10 frags. Host a game and friends on your network find it in a list and join with one click, or type your IP. You can also run a dedicated server with no player on it, on Windows or an Android tablet or phone.</p></div>
+    <div class="card"><h3>24 levels</h3><p>Torch-lit dungeons that grow bigger and deadlier, with stairs and ramps to an upper floor and boss fights along the way.</p></div>
+    <div class="card"><h3>Ten weapons</h3><p>From the pistol to rockets, the railgun, flamethrower, chainsaw, minigun and lightning gun.</p></div>
+    <div class="card"><h3>Secrets and locked vaults</h3><p>Shoot cracked walls to find hidden armor and health, and find the gold key to open the vault.</p></div>
+    <div class="card"><h3>Team Battle</h3><p>Red against Blue capture the flag on an outdoor field, with soldier classes and bots to fill empty places.</p></div>
+    <div class="card"><h3>Co-op and deathmatch</h3><p>Play over a network, with a LAN game list and join by IP address. The installer adds dedicated server shortcuts.</p></div>
+    <div class="card"><h3>Save and load</h3><p>Save single player from the pause menu or with F5, and load from the menus or with F9.</p></div>
   </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Armor</h2>
-  <p class="lead">Find armor lying in the levels, and new pieces keep turning up at random places as you play (the weaker ones more often). A better armor replaces the one you wear; the same or a worse one just tops it up. In co-op you keep your armor when you respawn.</p>
-  <table>
-    <tr><th>Armor</th><th>Points</th><th>Absorbs</th></tr>
-    <tr><td>Leather Vest</td><td>50</td><td>33%</td></tr>
-    <tr><td>Kevlar Vest</td><td>75</td><td>45%</td></tr>
-    <tr><td>Combat Armor</td><td>100</td><td>55%</td></tr>
-    <tr><td>Plate Armor</td><td>150</td><td>65%</td></tr>
-    <tr><td>Power Armor</td><td>200</td><td>75%</td></tr>
-    <tr><td>Titan Armor</td><td>300</td><td>85%</td></tr>
-  </table>
 </div></section>
 
 <section class="band"><div class="wrap">
   <h2>Screenshots</h2><p class="lead">Real in-game captures.</p>
   <div class="shots">
-    <img class="wide" src="../q3d-level.png" alt="A torch-lit stone corridor in the Entry Hall">
-    <img src="../q3d-cold.png" alt="Frozen Vaults: a cold blue level lit by torches, with the plasma rifle">
-    <img src="../q3d-armorhud.png" alt="The Cellars with Plate Armor worn: face and health bottom left, armor next to it, ammo bottom right">
-    <img src="../q3d-boss.png" alt="The Overlord, a huge boss monster, with its health bar across the top of the screen"> 
-    <img src="../q3d-creatures.png" alt="A grunt, hound, floater, boss and soldier in a line">
-    <img src="../q3d-undead.png" alt="A huge undead soldier with a dented helmet, glowing green eyes, exposed ribs and a six-barrel minigun"> 
-    <img src="../q3d-gore.png" alt="Broken bloody corpses, gibs and blood splatters on the floor">
-    <img src="../q3d-weapons.png" alt="Firing the shotgun: pellets leave the barrels">
-    <img src="../q3d-flamethrower.png" alt="Firing the flamethrower: a wall of fire pours from the nozzle at the monsters"> 
-    <img src="../q3d-chainsaw.png" alt="The chainsaw in hand: orange housing and a toothed guide bar, ammo shown as infinity"> 
-    <img src="../q3d-map.png" alt="The full level map of the upper floor, with the stairwell and the player arrow"> 
-    <img src="../q3d-minigun.png" alt="The six-barrel minigun firing"> 
-    <img src="../q3d-lightning.png" alt="The lightning gun with a copper coil and glowing core"> 
-    <img src="../q3d-railgun.png" alt="The railgun with its glowing coils">
-    <img class="wide" src="../q3d-armors.png" alt="The six armors lined up beside the monsters">
-    <img src="../q3d-stairs.png" alt="A solid stone staircase climbing to the upper floor under a tall ceiling">
-    <img src="../q3d-ramp.png" alt="A long ramp leading up to the second floor">
-    <img src="../q3d-medkit.png" alt="A white health box with the health snake logo">
-    <img class="wide" src="../q3d-pickups.png" alt="The six weapons lying on the floor as 3D pickups">
-    <img src="../q3d-menu.png" alt="The main menu: Single Player, Multiplayer, Options, Quit">
-    <img src="../q3d-server.png" alt="The dedicated server window: the hosting address, the co-op mode and level, three players joined with their kills, deaths and health, and a Stop Server button">
-    <img src="../q3d-team.png" alt="Team Battle: Red 0, Blue 0 at the top, both flags' status, a message that the player took the Blue flag, and the warning to run the flag back to base">
-    <img src="../q3d-teamclass.png" alt="The Team Battle class menu: Runner, Trooper, Burner, Bomber, Tank, Builder, Healer, Marksman and Infiltrator, each with health, speed, weapons and a short description">
-    <img src="../q3d-field.png" alt="The Open Field in Team Battle seen from the roof of the Red headquarters: grass, crates, tall walls and a blue sky, with the mini map showing the field">
-    <img src="../q3d-botmenu.png" alt="The Team Battle class menu on a server with bots: every class held by a bot is marked, and a player can take it over">
-    <img src="../q3d-sitprone.png" alt="Three soldiers on the Open Field: one standing, one sitting with legs out, one lying prone (placed by hand for this picture)">
-    <img src="../q3d-uniforms.png" alt="One soldier of each of the nine classes in a row, each with its own colour and uniform, with blue team helmets and shoulder pads">
-    <img src="../q3d-controller.png" alt="The Options, Controller page: live stick and trigger values, dead zone and look speed, and every button and stick that can be set (shown with a test controller, so all values read zero)">
-    <img src="../q3d-lan.png" alt="The Multiplayer page: Host Co-op and Host PvP buttons, and under Games found on your network a co-op game called WilsGame on level 4 with 1 of 8 players and a Join button">
-    <img src="../q3d-continue.png" alt="The Single Player page with a saved game: Continue Saved Game, New Campaign and Back buttons, with the saved level, difficulty and date shown above them">
+    <img class="wide" src="../q3du-soldiers.png" alt="Five Team Battle soldiers holding rifles on the Open Field">
+    <img class="wide" src="../q3du-level.png" alt="A torch-lit stone corridor in the Rusty Works level">
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>The twenty-four levels</h2>
-  <ol class="b">
-    <li>Entry Hall</li><li>The Cellars</li><li>Rusty Works</li><li>Warden's Keep &ndash; boss</li>
-    <li>Frozen Vaults</li><li>Toxic Sewers</li><li>Ember Foundry</li><li>Iron Citadel &ndash; boss</li>
-    <li>Shadow Maze</li><li>Crimson Halls</li><li>Void Gate</li><li>The Overlord &ndash; boss</li>
-    <li>Violet Crypt</li><li>Bone Ossuary</li><li>Sunken Temple</li><li>Gargoyle Keep &ndash; boss</li>
-    <li>Blood Aqueduct</li><li>Frostbitten Mines</li><li>Haunted Armory</li><li>Doom Spire &ndash; boss</li>
-    <li>Nightmare Warren</li><li>Black Cathedral</li><li>Abyssal Gate</li><li>The Dread Emperor &ndash; final boss</li>
-  </ol>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Install and controls</h2>
-  <p class="lead">Windows 10 or 11 (64-bit). Download the <strong>installer zip</strong> (Quaker3D-Setup.zip), unzip it and run <strong>Quaker3D-Setup.exe</strong>: a normal setup wizard that installs for your user (no administrator needed), adds a Start Menu entry and an optional Desktop shortcut, and can be removed from Settings &gt; Apps. Prefer no install? Grab the portable zip, unzip it anywhere and run <strong>Quaker3D.exe</strong>. If Windows says "protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
-  <p class="lead"><strong>Android tablet or phone:</strong> download <strong>Quaker3D-android.apk</strong> on the device, open it and allow installs from this source when Android asks (it is not on Google Play). Landscape only, with on-screen controls: drag on the left for a move stick, drag on the right to look, plus Fire, Jump, Aim, weapon, Sit and Prone buttons. If the device has a mouse or keyboard connected, use them like the Windows game (mouse to look and fire, WASD to move, Space to jump); the touch buttons hide while you use them and come back when you touch the screen. It can also run a dedicated server: choose one of the <strong>Dedicated Server</strong> buttons on the Multiplayer page. Single player, deathmatch, Team Battle and the dedicated server have all been played on a real tablet and on an older Android phone, and work on both. Tell me if anything does not work on your device.</p>
-  <table>
-    <tr><th>Action</th><th>Keys</th></tr>
-    <tr><td>Move / sprint / jump</td><td>W A S D / Shift / Space</td></tr>
-    <tr><td>Look</td><td>Mouse</td></tr>
-    <tr><td>Fire</td><td>Left click</td></tr>
-    <tr><td>Choose weapon</td><td>1-9, 0 or mouse wheel</td></tr>
-    <tr><td>Map (off / mini / full)</td><td>M</td></tr>
-    <tr><td>Quick save (single player)</td><td>F5</td></tr>
-    <tr><td>Scoreboard</td><td>Tab (hold)</td></tr>
-    <tr><td>Pause and main menu</td><td>Esc (single player freezes; online games keep running)</td></tr>
-  </table>
-  <h2 style="margin-top:40px">Playing online</h2>
-  <p class="lead">Choose <strong>Multiplayer</strong> on the main menu, then <strong>Host Co-op</strong> or <strong>Host PvP</strong>. Friends on the same network open <strong>Multiplayer</strong> and see your game in the <strong>Games found on your network</strong> list: they just click <strong>Join</strong> (a running game can also reach this list from the Esc menu with <strong>Find / Join a Game</strong>). Or they can type the IP address shown at the top of your screen. To play on my host over the internet, <strong>download and install <a href="https://tailscale.com/download">Tailscale</a></strong> (it is free) and sign in. Once you are on the host's Tailscale network, open <strong>Multiplayer</strong> and the host's game, or a dedicated server, shows up in the <strong>Games found on your network</strong> list on its own: the game asks everyone on your Tailscale network, so just click <strong>Join</strong> (version 1.1 and later; Tailscale must be running). If a game does not show up, type the host's Tailscale address (it starts with 100.) into the join box in the Multiplayer menu and click <strong>Join</strong>. Windows may ask to allow the game through its firewall the first time you host.</p>
-  <p class="lead"><strong>Same version:</strong> everyone playing together needs the same version of the game, currently <strong>1.2.8</strong>. If someone is on an older one, have them download the latest from the buttons on this page.</p>
-  <p class="lead"><strong>Host and join from one PC:</strong> on the Multiplayer page, tick <strong>Also open a second window and join my own game</strong> before you click <strong>Host Co-op</strong> or <strong>Host PvP</strong>. Your game starts and a second window opens, already joined as a second player (your name with a 2 on the end), so you can try a game out or play both sides yourself. Click into a window to control it, and press Esc to let go of the mouse.</p>
-  <p class="lead"><strong>Auto aim:</strong> your shots are pulled toward the enemy nearest your crosshair when you can see them, with mouse or controller. <strong>Options, Aiming</strong> sets the strength from off to 100% (it starts at 50%).</p>
-  <p class="lead"><strong>Hidden at spawn:</strong> in Team Battle and PvP you are invisible to other players and bots, and left off their map, each time you spawn and at the start of a game, until you move or fire. The Infiltrator's cloak now switches on and off with <strong>left Ctrl</strong>.</p>
-  <p class="lead"><strong>Roof stairs:</strong> on the Open Field map every building has a staircase inside that climbs to its roof. Players can use them; bots stay on the ground.</p>
-  <p class="lead"><strong>Team map:</strong> in Team Battle the map shows every player and bot as a dot in their team colour, with a white ring round your own side and a black ring round the other side, so you can see where the enemy is as well as your friends. Cloaked Infiltrators stay hidden.</p>
-  <p class="lead"><strong>Game controller:</strong> plug in a controller and play with it. The left stick moves, the right stick looks, the right trigger fires and the left trigger zooms or cloaks; A jumps, B sits, the bumpers change weapon, Y opens the class menu and Start pauses. On <strong>Options, Controller</strong> you can see your controller move live and set every button and stick, the dead zone and the look speed. On Windows the left stick also moves the pointer in the menus and A clicks, so you can pick a class or change settings without the mouse. The standard layout is the Xbox one; other pads can be set up on that page. This has not been tried with every kind of controller yet.</p>
-  <p class="lead"><strong>Class uniforms:</strong> every Team Battle class has its own colour and outfit, so you can tell what a soldier does at a glance: a lime Runner with a racing stripe, a khaki Trooper, an orange Burner with fuel tanks, a purple Bomber with a rocket on the back, a steel-grey Tank in heavy plates, a yellow Builder in a hard hat, a white Healer with a red cross, a green Marksman in a wide-brimmed hat and leafy cape, and a black-hooded Infiltrator. Your team shows on the helmet, the shoulder pads and a band round the head.</p>
-  <p class="lead"><strong>Sit and lie prone:</strong> press <strong>Z</strong> to sit and <strong>X</strong> to lie prone (press again, or jump, to stand). Sitting moves at half speed and prone at a quarter, and you cannot sprint. Other players see you sitting with your legs out or lying face down with your rifle still aimed, and the hit box matches, so a prone player is a low, long target. You can't stand up where there is no room, and a rocket blast puts you back on your feet. Bots do not sit or go prone.</p>
-  <p class="lead"><strong>Bots:</strong> a Team Battle server is never empty. The host fills every class nobody has chosen, on both teams, with a computer player, up to the full 18. They go for the flag, defend their base, chase flag carriers and fight, and they hit a little softer than a person. They cannot see anyone more than 6 feet off the ground, so a rooftop is a safe place to hide from them. When you pick a class and team that a bot is holding, the bot steps aside for you, and it comes back if you leave or change class. Bots do not count as players on the game list. The host can turn them off with <strong>Team Battle: bots fill empty classes</strong> on the Multiplayer page.</p>
-  <p class="lead"><strong>Open Field and rocket jumping:</strong> Team Battle is played on an outdoor field of grass, crates and tall walls. Red's headquarters is in the west and Blue's in the east, each with a flag room at the back and a spawn hall at the front, and there is a town hall in the middle and a long building on each side. You can walk on the roofs. Fire a rocket at your own feet and the blast throws you high into the air, high enough to land on top of a building. Rockets are deadly up close: anyone within about 8 feet of the blast, in any direction, is killed outright (bosses excepted), though your own rocket never hurts you. Each explosion shows a red ball where it kills and an orange shockwave ring out to about 23 feet, where it still hurts. The Rocket Launcher fires one shot every three quarters of a second. Turn off <strong>Team Battle map: outdoor Open Field</strong> on the Multiplayer page to play on the indoor levels instead.</p>
-  <p class="lead"><strong>Team Battle:</strong> click <strong>Host Team Battle</strong> on the Multiplayer page for Red against Blue capture the flag with up to 18 players. Steal the enemy flag and carry it back to your base to score; your own flag must be at home to capture. The host picks how many captures win (1, 3, 5 or 10), a time limit and whether friendly fire is on. Everyone chooses a class when they join (press <strong>C</strong> any time to change). Runner: fast with a double jump. Trooper: rockets and armor. Burner: flamethrower. Bomber: rockets with a bigger blast. Tank: slow and tough with a minigun. Builder: chainsaw, and refills the ammo of nearby teammates. Healer: heals nearby teammates. Marksman: railgun, hold right mouse to zoom. Infiltrator: hold right mouse to turn invisible to the enemy. For a dedicated Team Battle server use <strong>-dedicated team</strong>, or the Dedicated Server (Team Battle) button.</p>
-  <p class="lead"><strong>Dedicated server:</strong> on the Multiplayer page, click one of the <strong>Dedicated Server</strong> buttons (Co-op, PvP or Team Battle) to run a game with no player on it, just a small status window. Everyone, you included, joins it like any other player, so all 8 places (18 in Team Battle) are for real players. You can also start one from the command line with <strong>Quaker3D.exe -dedicated</strong> (or <strong>-dedicated pvp</strong>, or <strong>-dedicated team</strong> for Team Battle). To run it with no window at all, add <strong>-batchmode -nographics</strong>. On Windows, double-click <strong>Start Dedicated Server.bat</strong> (in the portable zip and the installed game folder, and in the Start Menu as Quaker 3D Dedicated Server): it asks Co-op, PvP or Team Battle and runs a windowless server until you press Enter.</p>
-  <p class="lead">Sound and video settings (master, effects and music volume, fullscreen, resolution, quality, vsync, field of view) are under <strong>Options</strong> on the main menu, and also in the Esc menu during play.</p>
-  <h2 style="margin-top:40px">Unreal Engine version (in progress)</h2>
-  <p class="lead">Quaker 3D is also being rebuilt in <strong>Unreal Engine 5</strong> as <strong>Quaker3D_Unreal</strong>, with the same procedural art and synthesised sound. So far it has the 24 levels, ten weapons, all the monsters, Team Battle with bots, the map, save and load, controller support, and co-op, deathmatch and Team Battle over a network, with a LAN game list and join by IP address. The Unreal version also has things the Unity game does not: secret cracked walls hiding armor or health, a level rating with time and rank, and a cold haze in the dungeon. It has the gold key and locked vault door too. It is a preview: it has only been tested with two copies on one PC, so the Unity game above is still the one to play. Windows 10 or 11 (64-bit), about 210 MB: unzip it and run <strong>Quaker3D_Unreal-Setup.exe</strong>.</p>
-  <p class="lead"><strong>Dedicated server (Windows):</strong> the installer adds Start menu shortcuts <strong>Dedicated Server - Co-op</strong>, <strong>Deathmatch</strong> and <strong>Team Battle</strong>. Each runs the game with no window, no sound and no player of its own, and others join it from <strong>Multiplayer</strong> or the LAN list. <strong>Stop Dedicated Server</strong> closes it (it closes every running Quaker 3D). It is the normal game running in a headless mode, and it has only been tested on one PC so far.</p>
-  <p><a class="btn alt" href="https://github.com/willowbrown/Quaker3D/releases/download/unreal-v0.1/Quaker3D_Unreal-Setup.zip">Download the Unreal Engine preview (.zip)</a></p>
-  <p style="margin-top:26px"><a class="btn" href="https://github.com/willowbrown/Quaker3D/releases/latest/download/Quaker3D-Setup.zip">Download installer for Windows (.zip)</a></p>
+  <h2>Install</h2>
+  <p class="lead">Windows 10 or 11 (64-bit). Download the zip, unzip it and run <strong>Quaker3D_Unreal-Setup.exe</strong>. If Windows says "protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+  <p class="lead">Team Battle soldiers are from <a href="https://github.com/microsoft/Microsoft-Rocketbox">Microsoft Rocketbox</a> (MIT License, &copy; 2020 Microsoft).</p>
+  <p><a class="btn" href="https://github.com/willowbrown/Quaker3D/releases/download/unreal-v0.1/Quaker3D_Unreal-Setup.zip">Download for Windows (.zip)</a></p>
 </div></section>
 <footer><div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div></footer>
 </body></html>
