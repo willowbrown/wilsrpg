@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Dunes – online 3D tank battles | WilBrown Creative</title>
+<meta name="description" content="Iron Dunes is a free online 3D tank battle game for Windows: M1E3 Abrams against Soviet-era tanks in the desert, an open field or a city.">
+<meta property="og:title" content="Iron Dunes">
+<meta property="og:description" content="Online 3D tank battles in the desert, an open field or a city. Free for Windows.">
+<meta property="og:image" content="https://wilbrown.net/id-field.jpg">
+<style>
+  :root { --ink:#f1e9da; --soft:#c0b39c; --bg:#17140e; --card:#242016; --line:#403826; --gold:#e8a93a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--gold); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header.top { position:absolute; top:0; left:0; right:0; z-index:2; padding:18px 28px; font-weight:600; }
+  header.top a { color:#fff; text-decoration:none; }
+  .hero { position:relative; min-height:86vh; display:flex; align-items:flex-end; color:#fff; background:#000 url("../id-field.jpg") center/cover no-repeat; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.05) 35%,rgba(0,0,0,.88)); }
+  .hero .wrap { position:relative; z-index:1; padding-bottom:60px; }
+  .hero h1 { font-size:clamp(2.8rem,9vw,6rem); line-height:1; margin:0 0 12px; text-shadow:0 3px 18px #000; }
+  .hero p { font-size:1.3rem; max-width:40ch; margin:0 0 26px; text-shadow:0 2px 10px #000; }
+  .btn { display:inline-block; background:var(--gold); color:#241800; text-decoration:none; font-weight:700; font-size:1.2rem; padding:15px 30px; border-radius:999px; margin:0 10px 10px 0; }
+  .btn.alt { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); font-size:1rem; padding:12px 20px; }
+  section { padding:56px 0; } h2 { font-size:2rem; margin:0 0 8px; } .lead { color:var(--soft); margin:0 0 24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; } .card h3 { margin:0 0 6px; color:var(--gold); font-size:1.05rem; } .card p { margin:0; color:var(--soft); }
+  .shots { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; } .shots img { width:100%; border-radius:12px; border:1px solid var(--line); display:block; }
+  @media (max-width:680px){ .shots{grid-template-columns:1fr;} }
+  footer { padding:34px 0 46px; color:var(--soft); text-align:center; font-size:.9rem; }
+</style>
+</head>
+<body>
+<header class="top"><a href="../">&larr; WilBrown Creative</a></header>
+<div class="hero"><div class="wrap">
+  <h1>IRON DUNES</h1>
+  <p>Online 3D tank battles. M1E3 Abrams against Soviet-era tanks, in the desert, an open field or a city.</p>
+  <a class="btn" href="https://github.com/willowbrown/IronDunes/releases/latest/download/IronDunes-win-x64.zip">Download for Windows (.zip)</a>
+  <a class="btn alt" href="https://github.com/willowbrown/IronDunes">Source code</a>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Roll out</h2>
+  <p class="lead">Third-person tank combat with a gun sight, built in Unreal Engine 5.</p>
+  <div class="grid">
+    <div class="card"><h3>Three battlefields</h3><p>Desert, open field and city. Trees fall under your tracks, low rocks can be climbed and big ones stop you.</p></div>
+    <div class="card"><h3>Two sides</h3><p>The host's side drives M1E3 Abrams with double armour. The other side drives T-72 style tanks.</p></div>
+    <div class="card"><h3>Team Battle or deathmatch</h3><p>Bots fill empty places, and friends who join can play with the host or against.</p></div>
+    <div class="card"><h3>Host your own</h3><p>Anyone can host, or run a server with nobody playing on it.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Screenshots</h2><p class="lead">In-game captures.</p>
+  <div class="shots">
+    <img src="../id-abrams.jpg" alt="An M1E3 Abrams tank in the desert">
+    <img src="../id-soviet.jpg" alt="A Soviet-era tank on the open field">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Install</h2>
+  <p class="lead">Windows 10 or 11 (64-bit). Download the zip, unzip it and run <strong>IronDunes.exe</strong>. If Windows says "protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. <strong>HOW TO PLAY.txt</strong> in the zip explains the controls and online play.</p>
+  <p class="lead">Textures from <a href="https://polyhaven.com">Poly Haven</a> (CC0). Tree and bush photos by rubberduck on OpenGameArt (CC0).</p>
+  <p><a class="btn" href="https://github.com/willowbrown/IronDunes/releases/latest/download/IronDunes-win-x64.zip">Download for Windows (.zip)</a></p>
+</div></section>
+<footer><div class="wrap"><a href="../">More games from WilBrown Creative</a> &middot; &copy; 2026 WilBrown Creative</div></footer>
+</body></html>
